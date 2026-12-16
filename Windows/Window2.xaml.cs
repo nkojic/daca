@@ -1,18 +1,22 @@
+using Microsoft.Data.Sqlite;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
+using System.IO;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using Microsoft.Data.Sqlite;
 
 namespace WpfAmsterdam
 {
     public partial class Window2 : Window
     {
         public static string konekcija;
-
+        private string[] parts;
+        private System.Drawing.Image slika;
         private Form1 _frm1;
         public static System.Windows.Forms.Timer Timer1 = new System.Windows.Forms.Timer();
         public static DataTable tblStolovi = null;
@@ -28,6 +32,9 @@ namespace WpfAmsterdam
         public static string BrojStola = string.Empty;
         public static string Sto1 = string.Empty;
         public static string Sto2 = string.Empty;
+        public static int IdZaglavlje = 0;
+        public static string dokument = string.Empty;
+        public static string brojdokumenta = string.Empty;
         private string myValue = string.Empty;
             private Dictionary<string, Button> dctButton;
 
@@ -79,6 +86,7 @@ namespace WpfAmsterdam
             }
 
             // Registracija Click event-a za kontrolna dugmad
+            refundacija.Click += refundacija_Click;
             exp.Click += exp_Click;
             staf.Click += staf_Click;
             izlaz.Click += izlaz_Click;
@@ -86,6 +94,7 @@ namespace WpfAmsterdam
             ZamenaKonobara.Click += ZamenaKonobara_Click;
             RasporedStolova.Click += RasporedStolova_Click;
             btnKonfiguracija.Click += Konfiguracija_Click;
+            btnTransakcije.Click += Transakcije_Click;
 
             // Admin dugme vidljivo samo za admina
             if (daliAdmin)
@@ -113,6 +122,21 @@ namespace WpfAmsterdam
             catch
             {
                 KoristiKartice = false;
+            }
+        }
+
+        private static ImageBrush PozadinaStolova()
+        {
+            try
+            {
+                // Svaka tema ima svoju sliku (ThemeManager.CanvasImage)
+                var slika = new System.Windows.Media.Imaging.BitmapImage(
+                    new Uri("pack://application:,,,/Resources/" + ThemeManager.CanvasImage));
+                return new ImageBrush(slika) { Stretch = Stretch.UniformToFill };
+            }
+            catch
+            {
+                return null;
             }
         }
 
@@ -157,32 +181,35 @@ namespace WpfAmsterdam
                             ThemeManager.HeaderGradient1, ThemeManager.HeaderGradient2);
                         headerBorder.BorderBrush = new SolidColorBrush(ThemeManager.HeaderBorder);
 
-                        // Dugmad u headeru
-                        if (headerBorder.Child is StackPanel headerStack)
+                        // Dugmad u headeru (header je DockPanel - dugmad se boje direktno po imenu)
+                        // Kraj
+                        izlaz.Background = ThemeManager.MakeGradient(
+                            ThemeManager.BtnKraj1, ThemeManager.BtnKraj2);
+                        // Stolovi
+                        ZamenaStolova.Background = ThemeManager.MakeGradient(
+                            ThemeManager.BtnStolovi1, ThemeManager.BtnStolovi2);
+                        // Konobari
+                        ZamenaKonobara.Background = ThemeManager.MakeGradient(
+                            ThemeManager.BtnKonobari1, ThemeManager.BtnKonobari2);
+                        // Raspored
+                        RasporedStolova.Background = ThemeManager.MakeGradient(
+                            ThemeManager.BtnRaspored1, ThemeManager.BtnRaspored2);
+                        // Secondary dugmad (Refund, exp)
+                        foreach (Button sec in new[] { refundacija, exp })
                         {
-                            // Kraj
-                            izlaz.Background = ThemeManager.MakeGradient(
-                                ThemeManager.BtnKraj1, ThemeManager.BtnKraj2);
-                            // Stolovi
-                            ZamenaStolova.Background = ThemeManager.MakeGradient(
-                                ThemeManager.BtnStolovi1, ThemeManager.BtnStolovi2);
-                            // Konobari
-                            ZamenaKonobara.Background = ThemeManager.MakeGradient(
-                                ThemeManager.BtnKonobari1, ThemeManager.BtnKonobari2);
-                            // Raspored
-                            RasporedStolova.Background = ThemeManager.MakeGradient(
-                                ThemeManager.BtnRaspored1, ThemeManager.BtnRaspored2);
-                            // Secondary dugmad
-                            exp.Background = ThemeManager.MakeGradient(
+                            sec.Background = ThemeManager.MakeGradient(
                                 ThemeManager.BtnSecondary1, ThemeManager.BtnSecondary2);
-                            exp.Foreground = new SolidColorBrush(ThemeManager.BtnSecondaryFg);
-                            staf.Background = ThemeManager.MakeGradient(
-                                ThemeManager.BtnSecondary1, ThemeManager.BtnSecondary2);
-                            staf.Foreground = new SolidColorBrush(ThemeManager.BtnSecondaryFg);
-                            // Admin
-                            btnKonfiguracija.Background = ThemeManager.MakeGradient(
-                                ThemeManager.BtnAdmin1, ThemeManager.BtnAdmin2);
+                            sec.Foreground = new SolidColorBrush(ThemeManager.BtnSecondaryFg);
                         }
+                        // Zaposleni
+                        staf.Background = ThemeManager.MakeGradient(
+                            ThemeManager.BtnZaposleni1, ThemeManager.BtnZaposleni2);
+                        // Transakcije
+                        btnTransakcije.Background = ThemeManager.MakeGradient(
+                            ThemeManager.BtnTransakcije1, ThemeManager.BtnTransakcije2);
+                        // Admin
+                        btnKonfiguracija.Background = ThemeManager.MakeGradient(
+                            ThemeManager.BtnAdmin1, ThemeManager.BtnAdmin2);
                     }
 
                     // Waiter info strip (Row 1)
@@ -191,6 +218,7 @@ namespace WpfAmsterdam
                         waiterBorder.Background = new SolidColorBrush(ThemeManager.FooterBackground);
                         waiterBorder.BorderBrush = new SolidColorBrush(ThemeManager.HeaderBorder);
                     }
+                    txtKonobarLabela.Foreground = new SolidColorBrush(ThemeManager.TextSecondary);
                     txtKonobarIme.Foreground = new SolidColorBrush(ThemeManager.WaiterAccent);
                     txtDatum.Foreground = new SolidColorBrush(ThemeManager.TextMuted);
 
@@ -214,14 +242,28 @@ namespace WpfAmsterdam
                         gg.Children.Add(new LineGeometry(new System.Windows.Point(0, 30), new System.Windows.Point(30, 30)));
                         dg.Children.Add(new GeometryDrawing(null, gridPen, gg));
                         gridBrush.Drawing = dg;
-                        canvasBorder.Background = gridBrush;
+                        // Slika pozadine; mreža ostaje samo ako slika ne može da se učita
+                        // (mreža za postavljanje stolova je u prozoru Raspored)
+                        canvasBorder.Background = (Brush)PozadinaStolova() ?? gridBrush;
                     }
 
-                    // Legenda (Row 3)
+                    // Legenda (Row 3) - kvadratići u bojama statusa stolova aktuelne teme
                     if (grid.Children[3] is System.Windows.Controls.Border legendBorder)
                     {
                         legendBorder.Background = new SolidColorBrush(ThemeManager.FooterBackground);
                         legendBorder.BorderBrush = new SolidColorBrush(ThemeManager.HeaderBorder);
+                        lgSlobodan.Background = new SolidColorBrush(ThemeManager.StatusEmpty);
+                        lgSlobodan.BorderBrush = new SolidColorBrush(ThemeManager.StatusEmptyFg);
+                        lgMoj.Background = new SolidColorBrush(ThemeManager.StatusMine);
+                        lgMoj.BorderBrush = new SolidColorBrush(ThemeManager.StatusMineFg);
+                        lgDrugi.Background = new SolidColorBrush(ThemeManager.StatusOther);
+                        lgDrugi.BorderBrush = new SolidColorBrush(ThemeManager.StatusOtherFg);
+                        lgNova.Background = new SolidColorBrush(ThemeManager.StatusNewOrder);
+                        lgNova.BorderBrush = new SolidColorBrush(ThemeManager.StatusNewOrderFg);
+                        foreach (TextBlock t in new[] { lgTxtSlobodan, lgTxtMoj, lgTxtDrugi, lgTxtNova })
+                            t.Foreground = new SolidColorBrush(ThemeManager.TextSecondary);
+                        lgTxtStatus.Foreground = new SolidColorBrush(ThemeManager.TextMuted);
+                        txtVerzija.Foreground = new SolidColorBrush(ThemeManager.TextMuted);
                     }
                 }
             }
@@ -255,7 +297,7 @@ namespace WpfAmsterdam
             LoadPassiveElements();
 
             tblStolovi = DatabaseHelper.ReaderTabela(konekcija,
-                "SELECT BrojStola, PosX, PosY, TipStola FROM Stolovi");
+                "SELECT BrojStola, PosX, PosY, TipStola, COALESCE(Velicina,'mali') AS Velicina FROM Stolovi");
 
             foreach (DataRow row in tblStolovi.Rows)
             {
@@ -263,22 +305,47 @@ namespace WpfAmsterdam
                 string type = row["TipStola"].ToString();
                 double posX = Convert.ToDouble(row["PosX"]);
                 double posY = Convert.ToDouble(row["PosY"]);
+                string velicina = row["Velicina"].ToString();
 
                 Button btn = new Button();
                 btn.Content = name;
                 btn.Tag = name;
                 btn.Background = BrushEmpty;
                 btn.Foreground = new SolidColorBrush(ThemeManager.StatusEmptyFg);
-                btn.Click += exp_Click;
+                btn.Click += button_Click;
+
+                double mult;             
+                switch (velicina)
+                {
+                    case "srednji": mult = 1.5; break;
+                    case "veliki": mult = 2.0; break;
+                    case "extra veliki": mult = 3.0; break;
+                    default: mult = 1.0; break;
+                }
 
                 if (type == "round")
                 {
+                    double d = 60 * mult;
                     btn.Style = (Style)FindResource("StoKrugW2");
+                    btn.Width = d;
+                    btn.Height = d;
+                    btn.Loaded += (s, ev) =>
+                    {
+                        if (System.Windows.Media.VisualTreeHelper.GetChildrenCount(btn) > 0)
+                        {
+                            var border = System.Windows.Media.VisualTreeHelper.GetChild(btn, 0) as System.Windows.Controls.Border;
+                            if (border != null) border.CornerRadius = new CornerRadius(d / 2);
+                        }
+                    };
                 }
                 else
                 {
                     btn.Style = (Style)FindResource("StoKvadratW2");
+                    btn.Width = 45 * mult;
+                    btn.Height = 45 * mult;
                 }
+
+                btn.FontSize = 14 * mult;
 
                 Canvas.SetLeft(btn, posX);
                 Canvas.SetTop(btn, posY);
@@ -394,6 +461,15 @@ namespace WpfAmsterdam
             if (KoristiKartice) Timer1.Start();
         }
 
+        private void Transakcije_Click(object sender, RoutedEventArgs e)
+        {
+            Timer1.Stop();
+            DlgTransakcije dlg = new DlgTransakcije();
+            dlg.Owner = this;
+            dlg.ShowDialog();
+            if (KoristiKartice) Timer1.Start();
+        }
+
         private void staf_Click(object sender, RoutedEventArgs e)
         {
             Timer1.Stop();
@@ -402,7 +478,102 @@ namespace WpfAmsterdam
             if (KoristiKartice) Timer1.Start();
         }
 
+        private void refundacija_Click(object sender, RoutedEventArgs e)
+        {
+            string qrkod = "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";
+            //string json = @"{ invoiceRequest': { 'invoiceType': 'Copy', 'transactionType': 'Sale', 'referentDocumentNumber': '4TCASQVE-Dt1Ov1o0-13196', 'referentDocumentDT': '2024-01-04T11:30:02.956+01:00', 'payment': [ { 'amount': 100.00, 'paymentType': 'Cash' }, { 'amount': 200.00, 'paymentType': 'Card' } ], 'items': [ { 'name': 'Artikl 1', 'labels': [ 'Ж' ], 'totalAmount': 100.00, 'unitPrice': 50.00, 'quantity': 2.000 }, { 'name': 'Artikl 2', 'labels': [ 'Ж' ], 'totalAmount': 200.00, 'unitPrice': 200.00, 'quantity': 1.000 } ], 'cashier': 'Teron' } }";
+
+            DataTable tblrefund = DatabaseHelper.ReaderTabela(konekcija, "SELECT IdZaglavlje, FiskalTekst, sdcDateTime, invoiceNumber FROM NarucenoZaglavlje where invoiceNumber is not null and (isRefunded is null or isRefunded != 1) ");
+            if(tblrefund.Rows.Count == 0)
+            {
+                System.Windows.Forms.MessageBox.Show("Nema računa za refundaciju");
+                if (KoristiKartice) Timer1.Start();
+                return;
+            }
+
+            DlgRefundacija frfm = new DlgRefundacija(tblrefund);
+            if (frfm.ShowDialog() == System.Windows.Forms.DialogResult.OK)
+            {
+                try
+                {
+                    DataRow red = tblrefund.Select("IdZaglavlje = " + IdZaglavlje)[0];
+                    //    Dim proksi = New VSDCApiProxy("sr-Cyrl-RS", "RequestId:")
+                    Invoice inv = JsonConvert.DeserializeObject<Invoice>(red["FiskalTekst"].ToString());
+                    inv.invoiceRequest.transactionType = "Refund";
+                    inv.invoiceRequest.buyerId = dokument == "Pasoš" ? "30:" + brojdokumenta : "20:" + brojdokumenta;
+                    inv.invoiceRequest.referentDocumentNumber = red["invoiceNumber"].ToString();
+                    inv.invoiceRequest.referentDocumentDT = DateTime.Parse(red["sdcDateTime"].ToString());
+                    FiskalResponse poruka;
+                    string respjson = Task.Run(async () => await FiskalTeron.SendInvoiceAsync(inv)).GetAwaiter().GetResult();
+                    poruka = JsonConvert.DeserializeObject<FiskalResponse>(respjson);
+                    if (poruka.messages == "Success")
+                    {
+                        string tekst = poruka.journal;
+                        //int? Occurrences = tekst.Split("\r\n", StringSplitOptions.None).Length;
+                        string[] parts = tekst.Split("\r\n", StringSplitOptions.None);
+                        //string qrkod = poruka.verificationUrl;
+                        byte[] niz = Convert.FromBase64String(qrkod);
+                        MemoryStream ms = new MemoryStream(niz);
+                        var slika = System.Drawing.Image.FromStream(ms);
+                        Form1.parts = parts;
+                        Form1.slika = slika;
+                        Form1.StampanjeFiskala();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Internet je u prekidu!");
+                    }
+
+                    inv.invoiceRequest.invoiceType = "Copy";
+                    inv.invoiceRequest.referentDocumentNumber = poruka.invoiceNumber;
+                    inv.invoiceRequest.referentDocumentDT = poruka.sdcDateTime;
+                    FiskalResponse poruka1;
+                    var respjson1 = Task.Run(async () => await FiskalTeron.SendInvoiceAsync(inv)).GetAwaiter().GetResult();
+                    poruka1 = JsonConvert.DeserializeObject<FiskalResponse>(respjson1);
+                    if (poruka1.messages == "Success")
+                    {
+                        string tekst = poruka1.journal;
+                        string[] parts = tekst.Split("\r\n", StringSplitOptions.None);
+                        //string qrkod = poruka.verificationUrl;
+                        byte[] niz = Convert.FromBase64String(qrkod);
+                        MemoryStream ms = new MemoryStream(niz);
+                        var slika = System.Drawing.Image.FromStream(ms);
+                        Form1.parts = parts;
+                        Form1.slika = slika;
+                        Form1.StampanjeFiskala();
+                        DatabaseHelper.ProcDodajRefundOdgovor(Window2.konekcija, IdZaglavlje, poruka.invoiceNumber, inv.invoiceRequest.buyerId, poruka.sdcDateTime, respjson, respjson1);
+                    }
+                    else
+                    {
+                        MessageBox.Show("Internet je u prekidu!");
+                    }
+
+                }
+                catch (Exception)
+                {
+                    MessageBox.Show("Internet je u prekidu!");
+                }
+            }
+                
+            if (KoristiKartice) Timer1.Start();
+        }
+
         private void exp_Click(object sender, RoutedEventArgs e)
+        {
+            DataTable tblrefund = DatabaseHelper.ReaderTabela(konekcija, "SELECT IdZaglavlje, FiskalOdgovor, invoiceNumber FROM NarucenoZaglavlje where invoiceNumber is not null");
+            if (tblrefund.Rows.Count == 0)
+            {
+                System.Windows.Forms.MessageBox.Show("Nema računa");
+                if (KoristiKartice) Timer1.Start();
+                return;
+            }
+
+            DlgSviFiskali frfm = new DlgSviFiskali(tblrefund);
+            frfm.ShowDialog();
+            if (KoristiKartice) Timer1.Start();
+        }
+
+        private void button_Click(object sender, RoutedEventArgs e)
         {
             Timer1.Stop();
             Button TT = (Button)sender;

@@ -17,261 +17,266 @@ namespace WpfAmsterdam
 
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle DataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle DataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle DataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle DataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle DataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle DataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
-            this.btnNE = new System.Windows.Forms.Button();
-            this.btnDA = new System.Windows.Forms.Button();
-            this.RichTextBox1 = new System.Windows.Forms.RichTextBox();
-            this.lblPopust = new System.Windows.Forms.Label();
-            this.Label4 = new System.Windows.Forms.Label();
-            this.Label5 = new System.Windows.Forms.Label();
-            this.Label6 = new System.Windows.Forms.Label();
-            this.Label7 = new System.Windows.Forms.Label();
-            this.DataGridView2 = new System.Windows.Forms.DataGridView();
-            this.Id = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.IdArtikal1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.DeoPorcije1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Komada1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.JedMere1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Cena1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Ukupno1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Button1 = new System.Windows.Forms.Button();
-            ((System.ComponentModel.ISupportInitialize)(this.DataGridView2)).BeginInit();
-            this.SuspendLayout();
-            //
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(DlgRacun));
+            btnNE = new System.Windows.Forms.Button();
+            btnDA = new System.Windows.Forms.Button();
+            RichTextBox1 = new System.Windows.Forms.RichTextBox();
+            lblPopust = new System.Windows.Forms.Label();
+            Label4 = new System.Windows.Forms.Label();
+            Label5 = new System.Windows.Forms.Label();
+            Label6 = new System.Windows.Forms.Label();
+            Label7 = new System.Windows.Forms.Label();
+            DataGridView2 = new System.Windows.Forms.DataGridView();
+            Id = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            IdArtikal1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            DeoPorcije1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            Komada1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            JedMere1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            Cena1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            Ukupno1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            Button1 = new System.Windows.Forms.Button();
+            ((System.ComponentModel.ISupportInitialize)DataGridView2).BeginInit();
+            SuspendLayout();
+            // 
             // btnNE
-            //
-            this.btnNE.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnNE.BackColor = System.Drawing.Color.Red;
-            this.btnNE.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnNE.Font = new System.Drawing.Font("Microsoft Sans Serif", 18.0F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnNE.ForeColor = System.Drawing.Color.White;
-            this.btnNE.Location = new System.Drawing.Point(266, 411);
-            this.btnNE.Name = "btnNE";
-            this.btnNE.Size = new System.Drawing.Size(91, 69);
-            this.btnNE.TabIndex = 4;
-            this.btnNE.Text = "NE";
-            this.btnNE.UseVisualStyleBackColor = false;
-            //
+            // 
+            btnNE.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+            btnNE.BackColor = System.Drawing.Color.Red;
+            btnNE.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            btnNE.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            btnNE.ForeColor = System.Drawing.Color.White;
+            btnNE.Location = new System.Drawing.Point(310, 474);
+            btnNE.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            btnNE.Name = "btnNE";
+            btnNE.Size = new System.Drawing.Size(106, 80);
+            btnNE.TabIndex = 4;
+            btnNE.Text = "NE";
+            btnNE.UseVisualStyleBackColor = false;
+            // 
             // btnDA
-            //
-            this.btnDA.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnDA.BackColor = System.Drawing.Color.Red;
-            this.btnDA.Font = new System.Drawing.Font("Microsoft Sans Serif", 18.0F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnDA.ForeColor = System.Drawing.Color.White;
-            this.btnDA.Location = new System.Drawing.Point(358, 411);
-            this.btnDA.Name = "btnDA";
-            this.btnDA.Size = new System.Drawing.Size(91, 69);
-            this.btnDA.TabIndex = 3;
-            this.btnDA.Text = "DA";
-            this.btnDA.UseVisualStyleBackColor = false;
-            this.btnDA.Click += new System.EventHandler(this.btnDA_Click);
-            //
+            // 
+            btnDA.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+            btnDA.BackColor = System.Drawing.Color.Red;
+            btnDA.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            btnDA.ForeColor = System.Drawing.Color.White;
+            btnDA.Location = new System.Drawing.Point(418, 474);
+            btnDA.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            btnDA.Name = "btnDA";
+            btnDA.Size = new System.Drawing.Size(106, 80);
+            btnDA.TabIndex = 3;
+            btnDA.Text = "DA";
+            btnDA.UseVisualStyleBackColor = false;
+            btnDA.Click += btnDA_Click;
+            // 
             // RichTextBox1
-            //
-            this.RichTextBox1.Location = new System.Drawing.Point(3, 415);
-            this.RichTextBox1.Name = "RichTextBox1";
-            this.RichTextBox1.Size = new System.Drawing.Size(257, 60);
-            this.RichTextBox1.TabIndex = 18;
-            this.RichTextBox1.Text = "";
-            //
+            // 
+            RichTextBox1.Location = new System.Drawing.Point(4, 479);
+            RichTextBox1.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            RichTextBox1.Name = "RichTextBox1";
+            RichTextBox1.Size = new System.Drawing.Size(299, 69);
+            RichTextBox1.TabIndex = 18;
+            RichTextBox1.Text = "";
+            // 
             // lblPopust
-            //
-            this.lblPopust.BackColor = System.Drawing.Color.Transparent;
-            this.lblPopust.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lblPopust.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.0F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPopust.ForeColor = System.Drawing.Color.Black;
-            this.lblPopust.Location = new System.Drawing.Point(172, 307);
-            this.lblPopust.Name = "lblPopust";
-            this.lblPopust.Size = new System.Drawing.Size(88, 34);
-            this.lblPopust.TabIndex = 19;
-            this.lblPopust.Text = "Popust %";
-            this.lblPopust.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            //
+            // 
+            lblPopust.BackColor = System.Drawing.Color.Transparent;
+            lblPopust.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            lblPopust.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            lblPopust.ForeColor = System.Drawing.Color.Black;
+            lblPopust.Location = new System.Drawing.Point(201, 354);
+            lblPopust.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            lblPopust.Name = "lblPopust";
+            lblPopust.Size = new System.Drawing.Size(102, 39);
+            lblPopust.TabIndex = 19;
+            lblPopust.Text = "Popust %";
+            lblPopust.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // Label4
-            //
-            this.Label4.BackColor = System.Drawing.Color.Transparent;
-            this.Label4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Label4.ForeColor = System.Drawing.Color.Black;
-            this.Label4.Location = new System.Drawing.Point(3, 307);
-            this.Label4.Name = "Label4";
-            this.Label4.Size = new System.Drawing.Size(158, 64);
-            this.Label4.TabIndex = 21;
-            this.Label4.Text = "Iznos";
-            this.Label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            //
+            // 
+            Label4.BackColor = System.Drawing.Color.Transparent;
+            Label4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            Label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            Label4.ForeColor = System.Drawing.Color.Black;
+            Label4.Location = new System.Drawing.Point(4, 354);
+            Label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            Label4.Name = "Label4";
+            Label4.Size = new System.Drawing.Size(184, 74);
+            Label4.TabIndex = 21;
+            Label4.Text = "Iznos";
+            Label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // Label5
-            //
-            this.Label5.BackColor = System.Drawing.Color.Transparent;
-            this.Label5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Label5.ForeColor = System.Drawing.Color.Black;
-            this.Label5.Location = new System.Drawing.Point(266, 307);
-            this.Label5.Name = "Label5";
-            this.Label5.Size = new System.Drawing.Size(183, 64);
-            this.Label5.TabIndex = 22;
-            this.Label5.Text = "Ukupno";
-            this.Label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            //
+            // 
+            Label5.BackColor = System.Drawing.Color.Transparent;
+            Label5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            Label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            Label5.ForeColor = System.Drawing.Color.Black;
+            Label5.Location = new System.Drawing.Point(310, 354);
+            Label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            Label5.Name = "Label5";
+            Label5.Size = new System.Drawing.Size(213, 74);
+            Label5.TabIndex = 22;
+            Label5.Text = "Ukupno";
+            Label5.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // Label6
-            //
-            this.Label6.BackColor = System.Drawing.Color.Transparent;
-            this.Label6.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Label6.ForeColor = System.Drawing.Color.Red;
-            this.Label6.Location = new System.Drawing.Point(3, 379);
-            this.Label6.Name = "Label6";
-            this.Label6.Size = new System.Drawing.Size(158, 29);
-            this.Label6.TabIndex = 23;
-            this.Label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            //
+            // 
+            Label6.BackColor = System.Drawing.Color.Transparent;
+            Label6.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            Label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            Label6.ForeColor = System.Drawing.Color.Red;
+            Label6.Location = new System.Drawing.Point(4, 437);
+            Label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            Label6.Name = "Label6";
+            Label6.Size = new System.Drawing.Size(184, 33);
+            Label6.TabIndex = 23;
+            Label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // Label7
-            //
-            this.Label7.BackColor = System.Drawing.Color.Transparent;
-            this.Label7.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Label7.ForeColor = System.Drawing.Color.Red;
-            this.Label7.Location = new System.Drawing.Point(266, 379);
-            this.Label7.Name = "Label7";
-            this.Label7.Size = new System.Drawing.Size(183, 29);
-            this.Label7.TabIndex = 24;
-            this.Label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            //
+            // 
+            Label7.BackColor = System.Drawing.Color.Transparent;
+            Label7.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            Label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            Label7.ForeColor = System.Drawing.Color.Red;
+            Label7.Location = new System.Drawing.Point(310, 437);
+            Label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            Label7.Name = "Label7";
+            Label7.Size = new System.Drawing.Size(213, 33);
+            Label7.TabIndex = 24;
+            Label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // DataGridView2
-            //
-            this.DataGridView2.AllowUserToAddRows = false;
-            this.DataGridView2.AllowUserToDeleteRows = false;
-            this.DataGridView2.AllowUserToOrderColumns = true;
-            DataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.DataGridView2.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle1;
-            this.DataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.DataGridView2.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.Id,
-            this.IdArtikal1,
-            this.DeoPorcije1,
-            this.Komada1,
-            this.JedMere1,
-            this.Cena1,
-            this.Ukupno1});
-            this.DataGridView2.Location = new System.Drawing.Point(3, 4);
-            this.DataGridView2.Name = "DataGridView2";
-            this.DataGridView2.ReadOnly = true;
-            this.DataGridView2.RowHeadersWidth = 11;
-            this.DataGridView2.Size = new System.Drawing.Size(446, 291);
-            this.DataGridView2.TabIndex = 25;
-            //
+            // 
+            DataGridView2.AllowUserToAddRows = false;
+            DataGridView2.AllowUserToDeleteRows = false;
+            DataGridView2.AllowUserToOrderColumns = true;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(128, 255, 255);
+            DataGridView2.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            DataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            DataGridView2.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { Id, IdArtikal1, DeoPorcije1, Komada1, JedMere1, Cena1, Ukupno1 });
+            DataGridView2.Location = new System.Drawing.Point(4, 5);
+            DataGridView2.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            DataGridView2.Name = "DataGridView2";
+            DataGridView2.ReadOnly = true;
+            DataGridView2.RowHeadersWidth = 11;
+            DataGridView2.Size = new System.Drawing.Size(520, 336);
+            DataGridView2.TabIndex = 25;
+            // 
             // Id
-            //
-            this.Id.DataPropertyName = "Id";
-            this.Id.HeaderText = "Id";
-            this.Id.Name = "Id";
-            this.Id.ReadOnly = true;
-            this.Id.Width = 30;
-            //
+            // 
+            Id.DataPropertyName = "Id";
+            Id.HeaderText = "Id";
+            Id.Name = "Id";
+            Id.ReadOnly = true;
+            Id.Width = 30;
+            // 
             // IdArtikal1
-            //
-            this.IdArtikal1.DataPropertyName = "ImeArtikal";
-            this.IdArtikal1.HeaderText = "Artikal";
-            this.IdArtikal1.Name = "IdArtikal1";
-            this.IdArtikal1.ReadOnly = true;
-            this.IdArtikal1.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.IdArtikal1.Width = 170;
-            //
+            // 
+            IdArtikal1.DataPropertyName = "ImeArtikal";
+            IdArtikal1.HeaderText = "Artikal";
+            IdArtikal1.Name = "IdArtikal1";
+            IdArtikal1.ReadOnly = true;
+            IdArtikal1.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            IdArtikal1.Width = 170;
+            // 
             // DeoPorcije1
-            //
-            this.DeoPorcije1.DataPropertyName = "DeoPorcije";
-            DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.DeoPorcije1.DefaultCellStyle = DataGridViewCellStyle2;
-            this.DeoPorcije1.HeaderText = "deo";
-            this.DeoPorcije1.Name = "DeoPorcije1";
-            this.DeoPorcije1.ReadOnly = true;
-            this.DeoPorcije1.Width = 40;
-            //
+            // 
+            DeoPorcije1.DataPropertyName = "DeoPorcije";
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            DeoPorcije1.DefaultCellStyle = dataGridViewCellStyle2;
+            DeoPorcije1.HeaderText = "deo";
+            DeoPorcije1.Name = "DeoPorcije1";
+            DeoPorcije1.ReadOnly = true;
+            DeoPorcije1.Width = 40;
+            // 
             // Komada1
-            //
-            this.Komada1.DataPropertyName = "Komada";
-            DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.Komada1.DefaultCellStyle = DataGridViewCellStyle3;
-            this.Komada1.HeaderText = "kom";
-            this.Komada1.Name = "Komada1";
-            this.Komada1.ReadOnly = true;
-            this.Komada1.Width = 40;
-            //
+            // 
+            Komada1.DataPropertyName = "Komada";
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            Komada1.DefaultCellStyle = dataGridViewCellStyle3;
+            Komada1.HeaderText = "kom";
+            Komada1.Name = "Komada1";
+            Komada1.ReadOnly = true;
+            Komada1.Width = 40;
+            // 
             // JedMere1
-            //
-            this.JedMere1.DataPropertyName = "JedMere";
-            DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.JedMere1.DefaultCellStyle = DataGridViewCellStyle4;
-            this.JedMere1.HeaderText = "jm.";
-            this.JedMere1.Name = "JedMere1";
-            this.JedMere1.ReadOnly = true;
-            this.JedMere1.Width = 40;
-            //
+            // 
+            JedMere1.DataPropertyName = "JedMere";
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            JedMere1.DefaultCellStyle = dataGridViewCellStyle4;
+            JedMere1.HeaderText = "jm.";
+            JedMere1.Name = "JedMere1";
+            JedMere1.ReadOnly = true;
+            JedMere1.Width = 40;
+            // 
             // Cena1
-            //
-            this.Cena1.DataPropertyName = "Cena";
-            DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            DataGridViewCellStyle5.Format = "N0";
-            DataGridViewCellStyle5.NullValue = "0";
-            this.Cena1.DefaultCellStyle = DataGridViewCellStyle5;
-            this.Cena1.HeaderText = "cena";
-            this.Cena1.Name = "Cena1";
-            this.Cena1.ReadOnly = true;
-            this.Cena1.Width = 50;
-            //
+            // 
+            Cena1.DataPropertyName = "Cena";
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle5.Format = "N0";
+            dataGridViewCellStyle5.NullValue = "0";
+            Cena1.DefaultCellStyle = dataGridViewCellStyle5;
+            Cena1.HeaderText = "cena";
+            Cena1.Name = "Cena1";
+            Cena1.ReadOnly = true;
+            Cena1.Width = 50;
+            // 
             // Ukupno1
-            //
-            this.Ukupno1.DataPropertyName = "Ukupno";
-            DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            DataGridViewCellStyle6.Format = "N0";
-            DataGridViewCellStyle6.NullValue = "0";
-            this.Ukupno1.DefaultCellStyle = DataGridViewCellStyle6;
-            this.Ukupno1.HeaderText = "Uk.";
-            this.Ukupno1.Name = "Ukupno1";
-            this.Ukupno1.ReadOnly = true;
-            this.Ukupno1.Width = 60;
-            //
+            // 
+            Ukupno1.DataPropertyName = "Ukupno";
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle6.Format = "N0";
+            dataGridViewCellStyle6.NullValue = "0";
+            Ukupno1.DefaultCellStyle = dataGridViewCellStyle6;
+            Ukupno1.HeaderText = "Uk.";
+            Ukupno1.Name = "Ukupno1";
+            Ukupno1.ReadOnly = true;
+            Ukupno1.Width = 60;
+            // 
             // Button1
-            //
-            this.Button1.BackColor = System.Drawing.Color.Red;
-            this.Button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Button1.ForeColor = System.Drawing.Color.White;
-            this.Button1.Location = new System.Drawing.Point(172, 344);
-            this.Button1.Name = "Button1";
-            this.Button1.Size = new System.Drawing.Size(88, 65);
-            this.Button1.TabIndex = 29;
-            this.Button1.Text = "0";
-            this.Button1.UseVisualStyleBackColor = false;
-            this.Button1.Click += new System.EventHandler(this.Button1_Click);
-            //
+            // 
+            Button1.BackColor = System.Drawing.Color.Red;
+            Button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            Button1.ForeColor = System.Drawing.Color.White;
+            Button1.Location = new System.Drawing.Point(201, 397);
+            Button1.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            Button1.Name = "Button1";
+            Button1.Size = new System.Drawing.Size(103, 75);
+            Button1.TabIndex = 29;
+            Button1.Text = "0";
+            Button1.UseVisualStyleBackColor = false;
+            Button1.Click += Button1_Click;
+            // 
             // DlgRacun
-            //
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(462, 487);
-            this.ControlBox = true;
-            this.Controls.Add(this.Button1);
-            this.Controls.Add(this.DataGridView2);
-            this.Controls.Add(this.Label7);
-            this.Controls.Add(this.Label6);
-            this.Controls.Add(this.Label5);
-            this.Controls.Add(this.Label4);
-            this.Controls.Add(this.lblPopust);
-            this.Controls.Add(this.RichTextBox1);
-            this.Controls.Add(this.btnNE);
-            this.Controls.Add(this.btnDA);
-            this.DoubleBuffered = true;
-            this.Name = "DlgRacun";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "dlgPlacanje";
-            this.Load += new System.EventHandler(this.dlgPlacanje_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.DataGridView2)).EndInit();
-            this.ResumeLayout(false);
+            // 
+            AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            BackgroundImage = (System.Drawing.Image)resources.GetObject("$this.BackgroundImage");
+            ClientSize = new System.Drawing.Size(539, 562);
+            Controls.Add(Button1);
+            Controls.Add(DataGridView2);
+            Controls.Add(Label7);
+            Controls.Add(Label6);
+            Controls.Add(Label5);
+            Controls.Add(Label4);
+            Controls.Add(lblPopust);
+            Controls.Add(RichTextBox1);
+            Controls.Add(btnNE);
+            Controls.Add(btnDA);
+            DoubleBuffered = true;
+            Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            Name = "DlgRacun";
+            StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            Text = "dlgPlacanje";
+            Load += dlgPlacanje_Load;
+            ((System.ComponentModel.ISupportInitialize)DataGridView2).EndInit();
+            ResumeLayout(false);
 
         }
 

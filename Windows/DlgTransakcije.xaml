@@ -1,0 +1,240 @@
+<Window x:Class="WpfAmsterdam.DlgTransakcije"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Transakcije"
+    Closing="Window_Closing"
+    WindowStartupLocation="CenterOwner"
+    Background="#F5F6F8"
+    UseLayoutRounding="True"
+    SnapsToDevicePixels="True"
+    TextOptions.TextFormattingMode="Display"
+    TextOptions.TextRenderingMode="ClearType">
+
+    <Window.Resources>
+        <Style x:Key="IzvestajRowStyle" TargetType="DataGridRow">
+            <Setter Property="Background" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                    <Setter Property="Background" Value="#FAFBFC"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="IzvestajHeaderStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#F0F2F5"/>
+            <Setter Property="Foreground" Value="#2D3436"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="BorderBrush" Value="#E8ECF1"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+        </Style>
+
+        <!-- Zajednički izgled gornje i donje tabele izveštaja -->
+        <Style x:Key="IzvestajGridStyle" TargetType="DataGrid">
+            <Setter Property="AutoGenerateColumns" Value="True"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="CanUserDeleteRows" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#EEF1F5"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#E8ECF1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="ColumnHeaderHeight" Value="36"/>
+            <Setter Property="RowHeight" Value="30"/>
+            <Setter Property="AlternationCount" Value="2"/>
+            <Setter Property="RowStyle" Value="{StaticResource IzvestajRowStyle}"/>
+            <Setter Property="ColumnHeaderStyle" Value="{StaticResource IzvestajHeaderStyle}"/>
+        </Style>
+
+        <!-- Dugme za akcije u zaglavljima (PDF izveštaj, Sačuvaj izmene) -->
+        <Style x:Key="AkcijaDugmeStyle" TargetType="Button">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="18,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bg" Background="#3E3D5E" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="#57606F"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bg" Property="Background" Value="#B2BEC3"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Padding="16,12" BorderThickness="0,0,0,1" BorderBrush="#E8ECF1">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#2C2B4A" Offset="0"/>
+                    <GradientStop Color="#3E3D5E" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <TextBlock Text="Transakcije" FontSize="18" FontWeight="Bold"
+                       Foreground="White" VerticalAlignment="Center"/>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="240"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Levi meni -->
+            <Border Grid.Column="0" Background="#2C2B4A">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="IZVEŠTAJI" FontSize="11" FontWeight="SemiBold"
+                               Foreground="#8E8CB0" Margin="24,16,0,8"/>
+                    <ListBox x:Name="lstMeni"
+                             Background="Transparent" BorderThickness="0"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             ItemContainerStyle="{StaticResource MeniStavkaStyle}"
+                             DisplayMemberPath="Naziv"
+                             SelectionChanged="lstMeni_SelectionChanged"/>
+                </DockPanel>
+            </Border>
+
+            <!-- Desno: sadržaj izabranog izveštaja -->
+            <Border Grid.Column="1" Margin="16" Background="White" CornerRadius="12"
+                    BorderThickness="1" BorderBrush="#E8ECF1" Padding="20">
+                <Grid>
+                    <DockPanel x:Name="pnlIzvestaj" Visibility="Collapsed">
+                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                                <!-- Izbor dana (UcitajZaDan) ili perioda od-do (UcitajZaPeriod) -->
+                                <StackPanel x:Name="pnlDan" Orientation="Horizontal" Visibility="Collapsed"
+                                            VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <TextBlock x:Name="txtDanOznaka" Text="Datum:" FontSize="13" FontWeight="SemiBold" Foreground="#2D3436"
+                                               VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <DatePicker x:Name="dpDan" Width="150" Height="34" FontSize="13"
+                                                VerticalContentAlignment="Center" Language="sr-Latn-RS"
+                                                SelectedDateChanged="dpDan_SelectedDateChanged"/>
+                                    <StackPanel x:Name="pnlDo" Orientation="Horizontal" Visibility="Collapsed">
+                                        <TextBlock Text="do:" FontSize="13" FontWeight="SemiBold" Foreground="#2D3436"
+                                                   VerticalAlignment="Center" Margin="10,0,8,0"/>
+                                        <DatePicker x:Name="dpDo" Width="150" Height="34" FontSize="13"
+                                                    VerticalContentAlignment="Center" Language="sr-Latn-RS"
+                                                    SelectedDateChanged="dpDan_SelectedDateChanged"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                <!-- PDF izveštaj za izabrani red gornje tabele -->
+                                <Button x:Name="btnPdf" Style="{StaticResource AkcijaDugmeStyle}"
+                                        Content="PDF izveštaj" IsEnabled="False" Visibility="Collapsed"
+                                        ToolTip="Izaberite red u gornjoj tabeli"
+                                        Click="btnPdf_Click"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock x:Name="txtNaslov" FontSize="22" FontWeight="Bold" Foreground="#2D3436"/>
+                                <TextBlock x:Name="txtDatum" FontSize="13" Foreground="#636E72" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" MinHeight="120"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition x:Name="rowDetalji" Height="0"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Gornja tabela -->
+                            <DockPanel Grid.Row="0">
+                                <TextBlock x:Name="txtBrojRedova" DockPanel.Dock="Bottom" FontSize="12"
+                                           Foreground="#636E72" Margin="0,8,0,0" HorizontalAlignment="Right"/>
+                                <DataGrid x:Name="dgIzvestaj" Style="{StaticResource IzvestajGridStyle}"
+                                          SelectionMode="Single"
+                                          AutoGeneratingColumn="dgIzvestaj_AutoGeneratingColumn"
+                                          SelectionChanged="dgIzvestaj_SelectionChanged"/>
+                            </DockPanel>
+
+                            <GridSplitter x:Name="splDetalji" Grid.Row="1" Height="12" Visibility="Collapsed"
+                                          HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                                          Background="Transparent" ResizeBehavior="PreviousAndNext"
+                                          Cursor="SizeNS" ToolTip="Prevucite za promenu visine tabela"/>
+
+                            <!-- Donja tabela: detalji izabranog reda gornje tabele -->
+                            <DockPanel x:Name="pnlDetalji" Grid.Row="2" Visibility="Collapsed">
+                                <DockPanel DockPanel.Dock="Top" Margin="0,4,0,8">
+                                    <!-- Snimanje izmena u donjoj tabeli (samo kad su detalji izmenljivi) -->
+                                    <Button x:Name="btnSacuvajDetalje" DockPanel.Dock="Right" Style="{StaticResource AkcijaDugmeStyle}"
+                                            Content="Sačuvaj izmene" Height="32" IsEnabled="False" Visibility="Collapsed"
+                                            ToolTip="Upisuje izmene iz donje tabele u bazu"
+                                            Click="btnSacuvajDetalje_Click"/>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock x:Name="txtNaslovDetalja" FontSize="16" FontWeight="SemiBold" Foreground="#2D3436"/>
+                                        <TextBlock x:Name="txtNapomenaDetalja" FontSize="12" Foreground="#636E72"
+                                                   Margin="0,2,0,0" Visibility="Collapsed"/>
+                                    </StackPanel>
+                                </DockPanel>
+                                <TextBlock x:Name="txtBrojRedovaDetalja" DockPanel.Dock="Bottom" FontSize="12"
+                                           Foreground="#636E72" Margin="0,8,0,0" HorizontalAlignment="Right"/>
+                                <Grid>
+                                    <DataGrid x:Name="dgDetalji" Style="{StaticResource IzvestajGridStyle}"
+                                              AutoGeneratingColumn="dgIzvestaj_AutoGeneratingColumn"
+                                              CellEditEnding="dgDetalji_CellEditEnding"/>
+                                    <TextBlock x:Name="txtPorukaDetalja" FontSize="14" Foreground="#B2BEC3"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               TextAlignment="Center"/>
+                                </Grid>
+                            </DockPanel>
+                        </Grid>
+                    </DockPanel>
+
+                    <!-- Sopstvena strana stavke menija (npr. Nabavka) umesto izveštaja -->
+                    <ContentControl x:Name="ccStrana" Visibility="Collapsed"/>
+
+                    <!-- Poruka kad izveštaj nije izabran ili nije implementiran -->
+                    <TextBlock x:Name="txtPoruka" Text="Izaberite izveštaj u meniju sa leve strane."
+                               FontSize="15" Foreground="#B2BEC3"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               TextAlignment="Center"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Padding="12,10" Background="#FAFBFC"
+                BorderThickness="0,1,0,0" BorderBrush="#E8ECF1">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Zatvori" Width="90" Height="34" FontSize="13" FontWeight="SemiBold"
+                        Foreground="#636E72" Cursor="Hand" Click="btnZatvori_Click">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="10" Padding="8,4">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#F0F2F5" Offset="0"/>
+                            <GradientStop Color="#DFE6E9" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Button.Background>
+                </Button>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

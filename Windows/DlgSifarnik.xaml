@@ -1,0 +1,88 @@
+<Window x:Class="WpfAmsterdam.DlgSifarnik"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Šifarnik"
+    WindowStartupLocation="CenterScreen"
+    Background="#F5F6F8"
+    UseLayoutRounding="True"
+    SnapsToDevicePixels="True"
+    TextOptions.TextFormattingMode="Display"
+    TextOptions.TextRenderingMode="ClearType"
+    Closing="Window_Closing">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Padding="16,12" BorderThickness="0,0,0,1" BorderBrush="#E8ECF1">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#2C2B4A" Offset="0"/>
+                    <GradientStop Color="#3E3D5E" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <TextBlock Text="Šifarnik" FontSize="18" FontWeight="Bold"
+                       Foreground="White" VerticalAlignment="Center"/>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="240"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Levi meni -->
+            <Border Grid.Column="0" Background="#2C2B4A">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="ŠIFARNIK" FontSize="11" FontWeight="SemiBold"
+                               Foreground="#8E8CB0" Margin="24,16,0,8"/>
+                    <ListBox x:Name="lstMeni"
+                             Background="Transparent" BorderThickness="0"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             ItemContainerStyle="{StaticResource MeniStavkaStyle}"
+                             DisplayMemberPath="Naziv"
+                             SelectionChanged="lstMeni_SelectionChanged"/>
+                </DockPanel>
+            </Border>
+
+            <!-- Desno: sadržaj izabrane stavke -->
+            <Border Grid.Column="1" Margin="16" Background="White" CornerRadius="12"
+                    BorderThickness="1" BorderBrush="#E8ECF1" Padding="20">
+                <Grid>
+                    <ContentControl x:Name="ccSadrzaj"/>
+                    <TextBlock x:Name="txtPoruka" Text="Izaberite stavku u meniju sa leve strane."
+                               FontSize="15" Foreground="#B2BEC3"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               TextAlignment="Center"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Padding="12,10" Background="#FAFBFC"
+                BorderThickness="0,1,0,0" BorderBrush="#E8ECF1">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Zatvori" Width="90" Height="34" FontSize="13" FontWeight="SemiBold"
+                        Foreground="#636E72" Cursor="Hand" Click="btnZatvori_Click">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="10" Padding="8,4">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#F0F2F5" Offset="0"/>
+                            <GradientStop Color="#DFE6E9" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Button.Background>
+                </Button>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

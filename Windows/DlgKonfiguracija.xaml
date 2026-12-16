@@ -67,95 +67,24 @@
             <TextBlock Text="Promena teme se primenjuje odmah nakon čuvanja."
                        FontSize="11" Foreground="#B2BEC3" Margin="0,0,0,16" TextWrapping="Wrap"/>
 
-            <!-- Upravljanje podacima -->
-            <TextBlock Text="Upravljanje podacima:" FontSize="14" FontWeight="SemiBold"
-                       Foreground="#2D3436" Margin="0,8,0,10"/>
-            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
-                <Button Content="Kategorije" Width="110" Height="34" FontSize="12" FontWeight="SemiBold"
-                        Foreground="White" Cursor="Hand" Click="btnKategorije_Click" Margin="0,0,8,0">
-                    <Button.Template>
-                        <ControlTemplate TargetType="Button">
-                            <Border Background="{TemplateBinding Background}" CornerRadius="10" Padding="8,4">
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                        </ControlTemplate>
-                    </Button.Template>
-                    <Button.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                            <GradientStop Color="#74B9FF" Offset="0"/>
-                            <GradientStop Color="#0984E3" Offset="1"/>
-                        </LinearGradientBrush>
-                    </Button.Background>
-                </Button>
-                <Button Content="Podkategorije" Width="120" Height="34" FontSize="12" FontWeight="SemiBold"
-                        Foreground="White" Cursor="Hand" Click="btnKategorije1_Click" Margin="0,0,8,0">
-                    <Button.Template>
-                        <ControlTemplate TargetType="Button">
-                            <Border Background="{TemplateBinding Background}" CornerRadius="10" Padding="8,4">
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                        </ControlTemplate>
-                    </Button.Template>
-                    <Button.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                            <GradientStop Color="#A29BFE" Offset="0"/>
-                            <GradientStop Color="#6C5CE7" Offset="1"/>
-                        </LinearGradientBrush>
-                    </Button.Background>
-                </Button>
-                <Button Content="Artikli" Width="90" Height="34" FontSize="12" FontWeight="SemiBold"
-                        Foreground="White" Cursor="Hand" Click="btnArtikli_Click" Margin="0,0,8,0">
-                    <Button.Template>
-                        <ControlTemplate TargetType="Button">
-                            <Border Background="{TemplateBinding Background}" CornerRadius="10" Padding="8,4">
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                        </ControlTemplate>
-                    </Button.Template>
-                    <Button.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                            <GradientStop Color="#FDCB6E" Offset="0"/>
-                            <GradientStop Color="#F0932B" Offset="1"/>
-                        </LinearGradientBrush>
-                    </Button.Background>
-                </Button>
-                <Button Content="Konobari" Width="90" Height="34" FontSize="12" FontWeight="SemiBold"
-                        Foreground="White" Cursor="Hand" Click="btnKonobari_Click">
-                    <Button.Template>
-                        <ControlTemplate TargetType="Button">
-                            <Border Background="{TemplateBinding Background}" CornerRadius="10" Padding="8,4">
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                        </ControlTemplate>
-                    </Button.Template>
-                    <Button.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                            <GradientStop Color="#00CEC9" Offset="0"/>
-                            <GradientStop Color="#00B894" Offset="1"/>
-                        </LinearGradientBrush>
-                    </Button.Background>
-                </Button>
-            </StackPanel>
-
-            <!-- EnergyStar -->
-            <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
-                <Button Content="EnergyStar" Width="120" Height="34" FontSize="12" FontWeight="SemiBold"
-                        Foreground="White" Cursor="Hand" Click="btnEnergyStar_Click">
-                    <Button.Template>
-                        <ControlTemplate TargetType="Button">
-                            <Border Background="{TemplateBinding Background}" CornerRadius="10" Padding="8,4">
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                        </ControlTemplate>
-                    </Button.Template>
-                    <Button.Background>
-                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                            <GradientStop Color="#00B894" Offset="0"/>
-                            <GradientStop Color="#00796B" Offset="1"/>
-                        </LinearGradientBrush>
-                    </Button.Background>
-                </Button>
-            </StackPanel>
+            <!-- Šifarnik -->
+            <Button Content="Šifarnik" Width="120" Height="34" FontSize="12" FontWeight="SemiBold"
+                    HorizontalAlignment="Left" Margin="0,8,0,0"
+                    Foreground="White" Cursor="Hand" Click="btnSifarnik_Click">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="10" Padding="8,4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+                <Button.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#3E3D5E" Offset="0"/>
+                        <GradientStop Color="#2C2B4A" Offset="1"/>
+                    </LinearGradientBrush>
+                </Button.Background>
+            </Button>
 
             </StackPanel>
         </DockPanel>

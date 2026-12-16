@@ -9,13 +9,26 @@
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
-    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationManifest>app1.manifest</ApplicationManifest>
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.1" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.8" />
     <PackageReference Include="Microsoft.VisualBasic" Version="10.3.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <!-- PDFsharp/MigraDoc: 6.2.4 je poslednja verzija pod MIT licencom. Od 6.5.0 je AGPL ili
+         komercijalna licenca (bez ucitane licence baca izuzetak) - NE nadogradjivati. -->
+    <PackageReference Include="PDFsharp-MigraDoc-WPF" Version="[6.2.4]" />
+  </ItemGroup>
+
+  <!-- Fiskal_NET8 is a nested project (own .csproj); exclude its files from this
+       project's default globs so they aren't compiled twice. -->
+  <ItemGroup>
+    <Compile Remove="Fiskal_NET8\**" />
+    <EmbeddedResource Remove="Fiskal_NET8\**" />
+    <None Remove="Fiskal_NET8\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -31,6 +44,7 @@
     <Resource Include="Resources\wine03.jpg" />
     <Resource Include="Resources\wine03.png" />
     <Resource Include="Resources\more.jpg" />
+    <Resource Include="Resources\tema_*.jpg" />
     <None Include="Resources\icons7003.png" />
     <None Include="Resources\icons5925.png" />
     <None Include="Resources\icons6986.png" />
@@ -42,6 +56,21 @@
     <None Include="Resources\printer1.png" />
     <None Include="Resources\00450_printer.png" />
     <None Include="Resources\forward.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
   </ItemGroup>
 
 </Project>

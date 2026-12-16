@@ -1,0 +1,154 @@
+<UserControl x:Class="WpfAmsterdam.UcNabavka"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <Style x:Key="Oznaka" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#636E72"/>
+            <Setter Property="Margin" Value="0,10,0,4"/>
+        </Style>
+        <Style x:Key="Polje" TargetType="TextBox">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="6,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderBrush" Value="#D5DAE1"/>
+        </Style>
+        <Style x:Key="Dugme" TargetType="Button">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="18,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="#3E3D5E"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bg" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bg" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bg" Property="Background" Value="#B2BEC3"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="RedStyle" TargetType="DataGridRow">
+            <Setter Property="Background" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                    <Setter Property="Background" Value="#FAFBFC"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="ZaglavljeStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#F0F2F5"/>
+            <Setter Property="Foreground" Value="#2D3436"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="BorderBrush" Value="#E8ECF1"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="380"/>
+            <ColumnDefinition Width="20"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Levo: unos nove nabavke -->
+        <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,8,0">
+                <TextBlock Text="Nova nabavka" FontSize="18" FontWeight="Bold" Foreground="#2D3436"/>
+
+                <TextBlock Text="Datum nabavke" Style="{StaticResource Oznaka}"/>
+                <DatePicker x:Name="dpDatum" Height="32" FontSize="13" VerticalContentAlignment="Center"
+                            Language="sr-Latn-RS" SelectedDateChanged="dpDatum_SelectedDateChanged"/>
+
+                <TextBlock Text="Artikal (pretraga po nazivu ili šifri)" Style="{StaticResource Oznaka}"/>
+                <TextBox x:Name="txtPretraga" Style="{StaticResource Polje}"
+                         TextChanged="txtPretraga_TextChanged" PreviewKeyDown="txtPretraga_PreviewKeyDown"/>
+                <ListBox x:Name="lstArtikli" Height="190" Margin="0,4,0,0" FontSize="13"
+                         BorderBrush="#D5DAE1" DisplayMemberPath="Prikaz"
+                         SelectionChanged="lstArtikli_SelectionChanged"/>
+
+                <Border Background="#F5F6F8" CornerRadius="8" Padding="10,8" Margin="0,8,0,0">
+                    <TextBlock x:Name="txtIzabran" FontSize="12" Foreground="#2D3436" TextWrapping="Wrap"
+                               Text="Izaberite artikal sa liste."/>
+                </Border>
+
+                <Grid Margin="0,0,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock x:Name="txtOznakaKolicina" Text="Količina" Style="{StaticResource Oznaka}"/>
+                        <TextBox x:Name="txtKolicina" Style="{StaticResource Polje}" TextAlignment="Right"
+                                 TextChanged="txtKolicina_TextChanged"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock x:Name="txtOznakaCena" Text="Nabavna cena po jedinici" Style="{StaticResource Oznaka}"/>
+                        <TextBox x:Name="txtCena" Style="{StaticResource Polje}" TextAlignment="Right"/>
+                    </StackPanel>
+                </Grid>
+                <TextBlock x:Name="txtUStanje" FontSize="12" Foreground="#636E72" Margin="0,4,0,0"/>
+
+                <TextBlock Text="Dobavljač" Style="{StaticResource Oznaka}"/>
+                <TextBox x:Name="txtDobavljac" Style="{StaticResource Polje}"/>
+
+                <TextBlock Text="Napomena" Style="{StaticResource Oznaka}"/>
+                <TextBox x:Name="txtNapomena" Style="{StaticResource Polje}"/>
+
+                <Button x:Name="btnDodaj" Content="Dodaj nabavku" Style="{StaticResource Dugme}"
+                        Margin="0,16,0,0" HorizontalAlignment="Stretch" Click="btnDodaj_Click"/>
+                <TextBlock x:Name="txtStatus" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Column="1" BorderBrush="#E8ECF1" BorderThickness="1,0,0,0" HorizontalAlignment="Center"/>
+
+        <!-- Desno: unete nabavke za period -->
+        <DockPanel Grid.Column="2">
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Period od:" FontSize="13" FontWeight="SemiBold" Foreground="#2D3436"
+                               VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <DatePicker x:Name="dpOd" Width="140" Height="34" FontSize="13" VerticalContentAlignment="Center"
+                                Language="sr-Latn-RS" SelectedDateChanged="Period_SelectedDateChanged"/>
+                    <TextBlock Text="do:" FontSize="13" FontWeight="SemiBold" Foreground="#2D3436"
+                               VerticalAlignment="Center" Margin="10,0,8,0"/>
+                    <DatePicker x:Name="dpDo" Width="140" Height="34" FontSize="13" VerticalContentAlignment="Center"
+                                Language="sr-Latn-RS" SelectedDateChanged="Period_SelectedDateChanged"/>
+                    <Button x:Name="btnObrisi" Content="Obriši izabranu" Style="{StaticResource Dugme}"
+                            Background="#C0392B" Margin="16,0,0,0" IsEnabled="False" Click="btnObrisi_Click"/>
+                </StackPanel>
+                <TextBlock Text="Unete nabavke" FontSize="18" FontWeight="Bold" Foreground="#2D3436"
+                           VerticalAlignment="Center"/>
+            </DockPanel>
+            <TextBlock x:Name="txtBrojRedova" DockPanel.Dock="Bottom" FontSize="12" Foreground="#636E72"
+                       Margin="0,8,0,0" HorizontalAlignment="Right"/>
+            <DataGrid x:Name="dgNabavke"
+                      AutoGenerateColumns="True" AutoGeneratingColumn="dgNabavke_AutoGeneratingColumn"
+                      CanUserAddRows="False" CanUserDeleteRows="False" IsReadOnly="True" SelectionMode="Single"
+                      GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#EEF1F5"
+                      BorderThickness="1" BorderBrush="#E8ECF1" Background="White"
+                      HeadersVisibility="Column" FontSize="13" ColumnHeaderHeight="36" RowHeight="30"
+                      AlternationCount="2" RowStyle="{StaticResource RedStyle}"
+                      ColumnHeaderStyle="{StaticResource ZaglavljeStyle}"
+                      SelectionChanged="dgNabavke_SelectionChanged"/>
+        </DockPanel>
+    </Grid>
+</UserControl>

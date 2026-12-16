@@ -9,7 +9,7 @@ using Microsoft.Data.Sqlite;
 
 namespace WpfAmsterdam
 {
-    public partial class DlgEnergyStar : Window
+    public partial class UcEnergyStar : UserControl
     {
         private string konekcija = Window2.konekcija;
         private List<ArtikalES> sviArtikli;
@@ -17,13 +17,9 @@ namespace WpfAmsterdam
         private ObservableCollection<ArtikalES> listaArtikala;
         private ObservableCollection<EsProizvod> listaES;
 
-        public DlgEnergyStar()
+        public UcEnergyStar()
         {
             InitializeComponent();
-
-            double screenWidth = SystemParameters.PrimaryScreenWidth;
-            this.Width = screenWidth * 0.8;
-            this.Height = SystemParameters.PrimaryScreenHeight * 0.75;
 
             LoadArtikli();
             LoadEnergyStarKatalog();
@@ -272,11 +268,6 @@ namespace WpfAmsterdam
 
             dgArtikli.Items.Refresh();
             UpdateButtonStates();
-        }
-
-        private void btnZatvori_Click(object sender, RoutedEventArgs e)
-        {
-            this.Close();
         }
     }
 

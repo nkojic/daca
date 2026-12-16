@@ -1,10 +1,14 @@
+//using Fiskal;
+using Microsoft.Data.SqlClient;
+using Microsoft.Data.Sqlite;
+using Newtonsoft.Json;
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
 using System.Globalization;
 using System.Text;
 using System.Windows.Forms;
-using Microsoft.Data.Sqlite;
 
 namespace WpfAmsterdam
 {
@@ -31,7 +35,7 @@ namespace WpfAmsterdam
         public DlgPlacanje(DataTable artikal, DataTable Ime, DataTable potpis)
         {
             InitializeComponent();
-            ThemeManager.ApplyWinFormsTheme(this);
+            //ThemeManager.ApplyWinFormsTheme(this);
             tblArtikal = artikal;
             tblIme = Ime;
             tblPotpis = potpis;
@@ -90,143 +94,143 @@ namespace WpfAmsterdam
             tbSuma.Text = Label7.Text;
         }
 
-        private void btnDA_Click(object sender, EventArgs e)
-        {
-            if (!(Label1.Text == string.Empty))
-            {
-                try
-                {
-                    if (!(konacno == Convert.ToDouble(tbSuma.Text)))
-                    {
-                        MessageBox.Show("Podela placanja nije dobra!!!");
-                        return;
-                    }
-                }
-                catch (Exception)
-                {
-                    MessageBox.Show("Suma podele placanja nije dobra!!!");
-                    return;
-                }
+        //private void btnDA_Click(object sender, EventArgs e)
+        //{
+        //    if (!(Label1.Text == string.Empty))
+        //    {
+        //        try
+        //        {
+        //            if (!(konacno == Convert.ToDouble(tbSuma.Text)))
+        //            {
+        //                MessageBox.Show("Podela placanja nije dobra!!!");
+        //                return;
+        //            }
+        //        }
+        //        catch (Exception)
+        //        {
+        //            MessageBox.Show("Suma podele placanja nije dobra!!!");
+        //            return;
+        //        }
 
-                string TextFiskal = string.Empty;
-                StringBuilder sb = new StringBuilder();
-                DataRow artikRed = null;
-                string artik = string.Empty;
-                string porez = string.Empty;
-                double cenaPopust = 0;
-                double Kolicina = 0;
-                double Iznos = 0;
-                string deoPorc = string.Empty;
-                try
-                {
-                    foreach (DataRow redSt in tblPromet.Rows)
-                    {
-                        artikRed = tblArtikal.Rows.Find(redSt["IdArtikal"]);
-                        artik = Convert.ToString(artikRed["NazivKasa"]);
-                        porez = Convert.ToString(artikRed["Cost"]);
-                        cenaPopust = Math.Round(Convert.ToDouble(redSt["Cena"]) * (1 - popust / 100), 2);
-                        Kolicina = Math.Round(Convert.ToDouble(redSt["Komada"]) * Convert.ToDouble(redSt["DeoPorcije"]), 2);
-                        TextFiskal = redSt["IdArtikal"] + "," + porez.ToString();
-                        sb.AppendLine(string.Format("{0},\"{1}\",{2},{3}", TextFiskal, artik, cenaPopust.ToString(), Kolicina.ToString()));
-                    }
-                    sb.AppendLine("END_OF_SALE,0,0,0,0,0");
-                    string tip = string.Empty;
-                    foreach (DataRow red in tblPodela.Rows)
-                    {
-                        if (red["NacinPlacanja"] is DBNull)
-                        {
-                            red["NacinPlacanja"] = "Pazar";
-                        }
-                        switch (Convert.ToString(red["NacinPlacanja"]))
-                        {
-                            case "Pazar":
-                                tip = "PAY_CASH";
-                                break;
-                            case "Kartica":
-                                tip = "PAY_DEBIT";
-                                break;
-                            case "Račun":
-                                tip = "PAY_CHEQUE";
-                                break;
-                            case "Potpis":
-                                if (Convert.ToString(red["Potpis"]) == string.Empty)
-                                {
-                                    MessageBox.Show("Unesite ko je potpisao!!!");
-                                    return;
-                                }
-                                tip = "PAY_CHEQUE";
-                                break;
-                            default:
-                                tip = "PAY_CHEQUE";
-                                break;
-                        }
-                        TextFiskal = tip + ",0";
-                        artik = string.Empty;
-                        sb.AppendLine(string.Format("{0},\"{1}\",{2},{3}", TextFiskal, artik, red["Iznos"].ToString(), "0,0"));
-                    }
-                    sb.AppendLine("END_OF_PAY,0,0,0,0,0");
-                    sb.AppendLine("USER_ID,0," + Window2.KonobarId.ToString() + ",0,0,0");
-                    Form1.sb = sb;
-                }
-                catch (Exception)
-                {
-                    MessageBox.Show("Fiskalni račun nije dobar!!!");
-                    return;
-                }
+        //        string TextFiskal = string.Empty;
+        //        StringBuilder sb = new StringBuilder();
+        //        DataRow artikRed = null;
+        //        string artik = string.Empty;
+        //        string porez = string.Empty;
+        //        double cenaPopust = 0;
+        //        double Kolicina = 0;
+        //        double Iznos = 0;
+        //        string deoPorc = string.Empty;
+        //        try
+        //        {
+        //            foreach (DataRow redSt in tblPromet.Rows)
+        //            {
+        //                artikRed = tblArtikal.Rows.Find(redSt["IdArtikal"]);
+        //                artik = Convert.ToString(artikRed["NazivKasa"]);
+        //                porez = Convert.ToString(artikRed["Cost"]);
+        //                cenaPopust = Math.Round(Convert.ToDouble(redSt["Cena"]) * (1 - popust / 100), 2);
+        //                Kolicina = Math.Round(Convert.ToDouble(redSt["Komada"]) * Convert.ToDouble(redSt["DeoPorcije"]), 2);
+        //                TextFiskal = redSt["IdArtikal"] + "," + porez.ToString();
+        //                sb.AppendLine(string.Format("{0},\"{1}\",{2},{3}", TextFiskal, artik, cenaPopust.ToString(), Kolicina.ToString()));
+        //            }
+        //            sb.AppendLine("END_OF_SALE,0,0,0,0,0");
+        //            string tip = string.Empty;
+        //            foreach (DataRow red in tblPodela.Rows)
+        //            {
+        //                if (red["NacinPlacanja"] is DBNull)
+        //                {
+        //                    red["NacinPlacanja"] = "Pazar";
+        //                }
+        //                switch (Convert.ToString(red["NacinPlacanja"]))
+        //                {
+        //                    case "Pazar":
+        //                        tip = "PAY_CASH";
+        //                        break;
+        //                    case "Kartica":
+        //                        tip = "PAY_DEBIT";
+        //                        break;
+        //                    case "Račun":
+        //                        tip = "PAY_CHEQUE";
+        //                        break;
+        //                    case "Potpis":
+        //                        if (Convert.ToString(red["Potpis"]) == string.Empty)
+        //                        {
+        //                            MessageBox.Show("Unesite ko je potpisao!!!");
+        //                            return;
+        //                        }
+        //                        tip = "PAY_CHEQUE";
+        //                        break;
+        //                    default:
+        //                        tip = "PAY_CHEQUE";
+        //                        break;
+        //                }
+        //                TextFiskal = tip + ",0";
+        //                artik = string.Empty;
+        //                sb.AppendLine(string.Format("{0},\"{1}\",{2},{3}", TextFiskal, artik, red["Iznos"].ToString(), "0,0"));
+        //            }
+        //            sb.AppendLine("END_OF_PAY,0,0,0,0,0");
+        //            sb.AppendLine("USER_ID,0," + Window2.KonobarId.ToString() + ",0,0,0");
+        //            Form1.sb = sb;
+        //        }
+        //        catch (Exception)
+        //        {
+        //            MessageBox.Show("Fiskalni račun nije dobar!!!");
+        //            return;
+        //        }
 
-                int id = DatabaseHelper.ProcInsertNarucenoZ(Window2.konekcija, suma, RichTextBox1.Text,
-                    Form1.daliBelo, sb.ToString(), Window2.BrojStola, Window2.KonobarIme);
+        //        int id = DatabaseHelper.ProcInsertNarucenoZ(Window2.konekcija, suma, RichTextBox1.Text,
+        //            Form1.daliBelo, sb.ToString(), Window2.BrojStola, Window2.KonobarIme);
 
-                SqliteConnection con1 = new SqliteConnection();
-                con1.ConnectionString = Window2.konekcija;
-                SqliteCommand cmd1 = InsertZNacinKomanda(con1, Form1.daliBelo);
-                if (tblPodela.Rows.Count > 0)
-                {
-                    con1.Open();
-                    foreach (DataRow red in tblPodela.Rows)
-                    {
-                        try
-                        {
-                            cmd1.Parameters["@IdZaglavlje"].Value = id;
-                            cmd1.Parameters["@Nacin"].Value = red["NacinPlacanja"];
-                            cmd1.Parameters["@Iznos"].Value = red["Iznos"];
-                            if (red["IdIme"] == DBNull.Value && Window2.IdImee != 0)
-                            {
-                                cmd1.Parameters["@Potpis"].Value = Window2.Korisnik;
-                                cmd1.Parameters["@IdIme"].Value = Window2.IdImee;
-                            }
-                            else
-                            {
-                                cmd1.Parameters["@Potpis"].Value = red["Potpis"];
-                                cmd1.Parameters["@IdIme"].Value = red["IdIme"];
-                            }
-                            cmd1.ExecuteNonQuery();
-                        }
-                        catch (Exception ex)
-                        {
-                            MessageBox.Show(ex.Message + "nije dobro uneseno u bazu");
-                        }
-                    }
-                    con1.Close();
-                    this.DialogResult = DialogResult.OK;
-                    Form1.TipPlacanja = Label1.Text;
-                    Form1.Potpisao = Label3.Text;
-                    Form1.popust = popust;
-                    Form1.koment = RichTextBox1.Text;
-                }
-                else
-                {
-                    MessageBox.Show("niste dobro uneli tip placanja!!!");
-                    return;
-                }
-                DatabaseHelper.ProcZatvoriSto(Window2.konekcija, id, Form1.daliBelo);
-                this.Close();
-            }
-            else
-            {
-                MessageBox.Show("Unesite način plaćanja!!!");
-            }
-        }
+        //        SqliteConnection con1 = new SqliteConnection();
+        //        con1.ConnectionString = Window2.konekcija;
+        //        SqliteCommand cmd1 = InsertZNacinKomanda(con1, Form1.daliBelo);
+        //        if (tblPodela.Rows.Count > 0)
+        //        {
+        //            con1.Open();
+        //            foreach (DataRow red in tblPodela.Rows)
+        //            {
+        //                try
+        //                {
+        //                    cmd1.Parameters["@IdZaglavlje"].Value = id;
+        //                    cmd1.Parameters["@Nacin"].Value = red["NacinPlacanja"];
+        //                    cmd1.Parameters["@Iznos"].Value = red["Iznos"];
+        //                    if (red["IdIme"] == DBNull.Value && Window2.IdImee != 0)
+        //                    {
+        //                        cmd1.Parameters["@Potpis"].Value = Window2.Korisnik;
+        //                        cmd1.Parameters["@IdIme"].Value = Window2.IdImee;
+        //                    }
+        //                    else
+        //                    {
+        //                        cmd1.Parameters["@Potpis"].Value = red["Potpis"];
+        //                        cmd1.Parameters["@IdIme"].Value = red["IdIme"];
+        //                    }
+        //                    cmd1.ExecuteNonQuery();
+        //                }
+        //                catch (Exception ex)
+        //                {
+        //                    MessageBox.Show(ex.Message + "nije dobro uneseno u bazu");
+        //                }
+        //            }
+        //            con1.Close();
+        //            this.DialogResult = DialogResult.OK;
+        //            Form1.TipPlacanja = Label1.Text;
+        //            Form1.Potpisao = Label3.Text;
+        //            Form1.popust = popust;
+        //            Form1.koment = RichTextBox1.Text;
+        //        }
+        //        else
+        //        {
+        //            MessageBox.Show("niste dobro uneli tip placanja!!!");
+        //            return;
+        //        }
+        //        DatabaseHelper.ProcZatvoriSto(Window2.konekcija, id, Form1.daliBelo);
+        //        this.Close();
+        //    }
+        //    else
+        //    {
+        //        MessageBox.Show("Unesite način plaćanja!!!");
+        //    }
+        //}
 
         private void btnKes_Click(object sender, EventArgs e)
         {
@@ -528,6 +532,354 @@ namespace WpfAmsterdam
             btnKes.Visible = dali;
             btnKartica.Visible = dali;
             btnRacun.Visible = dali;
+        }
+
+        private void btnDA_Click(object sender, EventArgs e)
+        {
+            if (!ValidatePaymentInput())
+                return;
+
+            try
+            {
+                Invoice invoice = CreateInvoice();
+
+                string fisk = JsonConvert.SerializeObject(invoice);
+
+                int id = DatabaseHelper.ProcInsertNarucenoZ(
+                    Window2.konekcija,
+                    suma,
+                    RichTextBox1.Text,
+                    Form1.daliBelo,
+                    fisk,
+                    Window2.BrojStola,
+                    Window2.KonobarIme);
+
+                SavePaymentMethods(id);
+
+                SetForm1Values(invoice, id);
+
+                DatabaseHelper.ProcZatvoriSto(
+                    Window2.konekcija,
+                    id,
+                    Form1.daliBelo);
+
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Greška pri kreiranju fiskalnog računa." +
+                    Environment.NewLine +
+                    ex.Message);
+            }
+        }
+
+
+        // =============================================================
+        // VALIDACIJA
+        // =============================================================
+        private bool ValidatePaymentInput()
+        {
+            if (string.IsNullOrWhiteSpace(Label1.Text))
+            {
+                MessageBox.Show("Unesite način plaćanja!!!");
+                return false;
+            }
+
+            if (tblPodela.Rows.Count == 0)
+            {
+                MessageBox.Show(
+                    "Niste dobro uneli tip placanja!!!");
+
+                return false;
+            }
+
+            NumberStyles style =
+                NumberStyles.Number;
+
+            CultureInfo culture =
+                CultureInfo.CreateSpecificCulture(
+                    "en-GB");
+
+            if (!decimal.TryParse(
+                    tbSuma.Text,
+                    style,
+                    culture,
+                    out decimal number))
+            {
+                MessageBox.Show(
+                    "Suma podele placanja nije dobra!!!");
+
+                return false;
+            }
+
+            if (Convert.ToDecimal(konacno) != number)
+            {
+                MessageBox.Show(
+                    "Podela placanja nije dobra!!!");
+
+                return false;
+            }
+
+            return true;
+        }
+
+
+        // =============================================================
+        // KREIRANJE RAČUNA
+        // =============================================================
+        private Invoice CreateInvoice()
+        {
+            InvoiceRequest invoiceRequest = new InvoiceRequest
+            {
+                invoiceType = "Normal",
+                transactionType = "Sale",
+                cashier = Window2.KonobarIme,
+                invoiceNumber = "1059/1.0",
+                payment = new List<Payment>(),
+                items = new List<Item>()
+            };
+
+            Invoice invoice = new()
+            {
+                invoiceRequest = invoiceRequest
+            };
+
+            SetBuyerData(invoiceRequest);
+            SetInvoiceDate(invoiceRequest);
+
+            invoiceRequest.items = CreateInvoiceItems();
+            invoiceRequest.payment = CreatePayments();
+
+            return invoice;
+        }
+
+
+        // =============================================================
+        // PODACI O KUPCU
+        // =============================================================
+        private void SetBuyerData(InvoiceRequest invoice)
+        {
+            if (string.IsNullOrWhiteSpace(textBox1.Text)) return;
+
+            invoice.buyerId = "10:" + textBox1.Text.Trim();
+            if (!string.IsNullOrWhiteSpace(RichTextBox1.Text))
+            {
+                invoice.buyerCostCenterId = RichTextBox1.Text.Trim();
+            }
+        }
+
+
+        // =============================================================
+        // DATUM RAČUNA
+        // =============================================================
+        private void SetInvoiceDate(InvoiceRequest invoice)
+        {
+            if (string.IsNullOrWhiteSpace(textBox2.Text)) return;
+
+            if (int.TryParse(textBox2.Text, out int unazad))
+            {
+                invoice.dateAndTimeOfIssue = DateTime.Now.AddDays(-unazad);
+            }
+        }
+
+
+        // =============================================================
+        // STAVKE RAČUNA
+        // =============================================================
+        private List<Item> CreateInvoiceItems()
+        {
+            Dictionary<int, char> poreskeOznake = new()
+            {
+                { 0, 'A' },
+                { 1, 'Г' },
+                { 3, 'Ђ' },
+                { 4, 'Е' }
+            };
+
+            List<Item> items = new List<Item>();
+            foreach (DataRow redSt in tblPromet.Rows)
+            {
+                DataRow? artikRed = tblArtikal.Rows.Find(redSt["IdArtikal"]);
+                if (artikRed == null)
+                {
+                    throw new Exception($"Artikal sa ID " + $"{redSt["IdArtikal"]} " + "nije pronađen.");
+                }
+
+                string naziv = Convert.ToString(artikRed["NazivKasa"]) ?? string.Empty;
+                int porez = Convert.ToInt32(artikRed["Cost"]);
+                if (!poreskeOznake.TryGetValue(porez, out char poreskaOznaka))
+                {
+                    throw new Exception($"Nepoznata poreska oznaka: {porez}");
+                }
+
+                decimal cena = Convert.ToDecimal(redSt["Cena"]);
+                decimal komada = Convert.ToDecimal(redSt["Komada"]);
+                decimal deoPorcije = Convert.ToDecimal(redSt["DeoPorcije"]);
+                decimal discount = Convert.ToDecimal(popust);
+                decimal price = Math.Round(cena, 4);
+                decimal cenaPopust = Math.Round(cena * (1m - discount / 100m), 2);
+                decimal kolicina = Math.Round(komada * deoPorcije, 2);
+
+                Item item = new()
+                {
+                    name = naziv,
+                    quantity = kolicina,
+                    unitPrice = price,
+                    discount = discount,
+                    //labels = new List<char>{ poreskaOznaka },
+                    labels = new List<char> { 'Ж' },
+                    totalAmount = Math.Round(kolicina * cenaPopust, 4)
+                };
+                items.Add(item);
+            }
+
+            return items;
+        }
+
+        // =============================================================
+        // NAČINI PLAĆANJA
+        // =============================================================
+        private List<Payment> CreatePayments()
+        {
+            List<Payment> payments = new List<Payment>();
+
+            foreach (DataRow red in tblPodela.Rows)
+            {
+                if (red["NacinPlacanja"] == DBNull.Value)
+                {
+                    red["NacinPlacanja"] = "Pazar";
+                }
+
+                string nacinPlacanja = Convert.ToString(red["NacinPlacanja"]) ?? string.Empty;
+
+                Payment payment = new()
+                {
+                    amount = Convert.ToDecimal(red["Iznos"]),
+                    paymentType = GetPaymentType(nacinPlacanja, red)
+                };
+                payments.Add(payment);
+            }
+
+            return payments;
+        }
+
+
+        // =============================================================
+        // PRETVARANJE NAČINA PLAĆANJA U PaymentType
+        // =============================================================
+
+        //private PaymentType GetPaymentType(
+        //    string nacinPlacanja,
+        //    DataRow red)
+        //{
+        //    switch (nacinPlacanja)
+        //    {
+        //        case "Pazar":
+
+        //            return PaymentType.Cash;
+
+        //        case "Kartica":
+
+        //            return PaymentType.Card;
+
+        //        case "Račun":
+
+        //            return PaymentType.WireTransfer;
+
+        //        case "Avans":
+
+        //            return PaymentType.WireTransfer;
+
+        //        case "Potpis":
+
+        //            if (string.IsNullOrWhiteSpace(
+        //                    Convert.ToString(
+        //                        red["Potpis"])))
+        //            {
+        //                throw new Exception(
+        //                    "Unesite ko je potpisao!!!");
+        //            }
+
+        //            return PaymentType.WireTransfer;
+
+        //        default:
+
+        //            return PaymentType.Other;
+        //    }
+        //}
+
+        private string GetPaymentType(string nacinPlacanja, DataRow red)
+        {
+            switch (nacinPlacanja)
+            {
+                case "Pazar": return "Cash";
+                case "Kartica": return "Card";
+                case "Račun": return "WireTransfer";
+                case "Avans": return "WireTransfer";
+                case "Potpis": if (string.IsNullOrWhiteSpace(Convert.ToString(red["Potpis"])))
+                    {
+                        throw new Exception("Unesite ko je potpisao!!!");
+                    }
+
+                    return "WireTransfer";
+                default:
+                    return "Other";
+            }
+        }
+
+
+        // =============================================================
+        // UPIS NAČINA PLAĆANJA U SQL SERVER
+        // =============================================================
+        private void SavePaymentMethods(int idZaglavlje)
+        {
+            using SqliteConnection con = new SqliteConnection(Window2.konekcija);
+
+            using SqliteCommand cmd = InsertZNacinKomanda(con, Form1.daliBelo);
+            con.Open();
+
+            foreach (DataRow red in tblPodela.Rows)
+            {
+                SetPaymentParameters(cmd, red, idZaglavlje);
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+
+        // =============================================================
+        // SQL PARAMETRI ZA NAČIN PLAĆANJA
+        // =============================================================
+        private void SetPaymentParameters(SqliteCommand cmd, DataRow red, int idZaglavlje)
+        {
+            cmd.Parameters["@IdZaglavlje"].Value = idZaglavlje;
+            cmd.Parameters["@Nacin"].Value = red["NacinPlacanja"] ?? DBNull.Value;
+            cmd.Parameters["@Iznos"].Value = red["Iznos"] ?? DBNull.Value;
+            if (red["IdIme"] == DBNull.Value && Window2.IdImee != 0)
+            {
+                cmd.Parameters["@Potpis"].Value = Window2.Korisnik;
+                cmd.Parameters["@IdIme"].Value = Window2.IdImee;
+            }
+            else
+            {
+                cmd.Parameters["@Potpis"].Value = red["Potpis"] == DBNull.Value ? DBNull.Value : red["Potpis"];
+                cmd.Parameters["@IdIme"].Value = red["IdIme"] == DBNull.Value ? DBNull.Value : red["IdIme"];
+            }
+        }
+
+
+        // =============================================================
+        // PRENOS PODATAKA NA FORM1
+        // =============================================================
+        private void SetForm1Values(Invoice invoice, int id)
+        {
+            Form1.TipPlacanja = Label1.Text;
+            Form1.Potpisao = Label3.Text;
+            Form1.popust = popust;
+            Form1.koment = RichTextBox1.Text;
+            Form1.invoice = invoice;
+            Form1.idzaglavlje = id;
         }
     }
 }

@@ -16,7 +16,8 @@ namespace WpfAmsterdam
         {
             if (_dbPath == null)
             {
-                _dbPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "amsterdam.db");
+                //_dbPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "amsterdam.db");
+                _dbPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\Data\amsterdam.db");
             }
             return "Data Source=" + _dbPath;
         }
@@ -122,6 +123,9 @@ namespace WpfAmsterdam
                         }
                     }
                 }
+
+                // Stanje artikala i nabavka (i za novu i za postojeću bazu, posle importa artikala)
+                StanjeArtikala.ObezbediTabele(con);
             }
         }
 
@@ -280,6 +284,64 @@ namespace WpfAmsterdam
             }
             return id;
         }
+
+        // NovoZaglavlje - ranije stored procedura
+        public static void ProcInsertFiskalOdgovor(string kon, int idzaglavlje, string respjson, string requestedBy,
+            DateTime? sdcDateTime, string invoiceCounter, string invoiceNumber, string verificationUrl)
+        {
+            try
+            {
+                using (SqliteConnection con = new SqliteConnection(kon))
+                {
+                    con.Open();
+                    string sql = "Update NarucenoZaglavlje SET FiskalOdgovor = @FiskalOdgovor, requestedBy = @requestedBy, sdcDateTime = @sdcDateTime, invoiceCounter = @invoiceCounter, invoiceNumber = @invoiceNumber, verificationUrl = @verificationUrl WHERE IdZaglavlje = @IdZaglavlje"; ;
+                    using (SqliteCommand cmd = new SqliteCommand(sql, con))
+                    {
+                        cmd.Parameters.AddWithValue("@IdZaglavlje", idzaglavlje);
+                        cmd.Parameters.AddWithValue("@FiskalOdgovor", respjson);
+                        cmd.Parameters.AddWithValue("@requestedBy", requestedBy);
+                        cmd.Parameters.AddWithValue("@sdcDateTime", sdcDateTime);
+                        cmd.Parameters.AddWithValue("@invoiceCounter", invoiceCounter);
+                        cmd.Parameters.AddWithValue("@invoiceNumber", invoiceNumber);
+                        cmd.Parameters.AddWithValue("@verificationUrl", verificationUrl);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+
+        // DodajRefundOdgovor - ranije stored procedura
+        public static void ProcDodajRefundOdgovor(string kon, int idzaglavlje, string refInvoiceNumber, string licnaKarta,
+            DateTime? refDate, string refundedOdgovor, string potvrdaRefunded)
+        {
+            try
+            {
+                using (SqliteConnection con = new SqliteConnection(kon))
+                {
+                    con.Open();
+                    string sql = "Update NarucenoZaglavlje SET RefInvoiceNumber = @RefInvoiceNumber, RefDate = @RefDate, IsRefunded = 1, LicnaKarta = @LicnaKarta, RefundedOdgovor = @RefundedOdgovor, PotvrdaRefunded = @PotvrdaRefunded WHERE IdZaglavlje = @IdZaglavlje";
+                    using (SqliteCommand cmd = new SqliteCommand(sql, con))
+                    {
+                        cmd.Parameters.AddWithValue("@IdZaglavlje", idzaglavlje);
+                        cmd.Parameters.AddWithValue("@RefInvoiceNumber", refInvoiceNumber);
+                        cmd.Parameters.AddWithValue("@LicnaKarta", licnaKarta);
+                        cmd.Parameters.AddWithValue("@RefDate", refDate);
+                        cmd.Parameters.AddWithValue("@RefundedOdgovor", refundedOdgovor);
+                        cmd.Parameters.AddWithValue("@PotvrdaRefunded", potvrdaRefunded);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+
 
         // ZatvoriSto - ranije stored procedura
         public static void ProcZatvoriSto(string kon, int idZaglavlje, bool belo)

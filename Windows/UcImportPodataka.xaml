@@ -1,0 +1,133 @@
+<UserControl x:Class="WpfAmsterdam.UcImportPodataka"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <Style x:Key="IzaberiButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Width" Value="130"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#2D3436"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" CornerRadius="8" Background="#F0F2F5"
+                                BorderBrush="#DFE6E9" BorderThickness="1">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#636E72"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PutanjaStyle" TargetType="TextBox">
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Foreground" Value="#636E72"/>
+            <Setter Property="BorderBrush" Value="#DFE6E9"/>
+            <Setter Property="Background" Value="#FAFBFC"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+        </Style>
+    </UserControl.Resources>
+
+    <DockPanel>
+        <!-- Naslov i objašnjenje -->
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+            <TextBlock Text="Import podataka" FontSize="22" FontWeight="Bold" Foreground="#2D3436"/>
+            <TextBlock FontSize="13" Foreground="#636E72" Margin="0,6,0,0" TextWrapping="Wrap">
+                Zamena kompletnih kategorija, podkategorija i artikala podacima iz tri Excel fajla.
+                Namenjeno početnom podešavanju restorana. Fajlove napravite tasterom "Export to Excel"
+                na stranicama Kategorije, Podkategorije i Artikli. Sva tri fajla su obavezna.
+            </TextBlock>
+        </StackPanel>
+
+        <!-- Upozorenje kad import nije dozvoljen -->
+        <Border x:Name="pnlBlokada" DockPanel.Dock="Top" Visibility="Collapsed" Margin="0,0,0,16"
+                Background="#FFF4E5" BorderBrush="#F0932B" BorderThickness="1" CornerRadius="8" Padding="14,10">
+            <TextBlock x:Name="txtBlokada" FontSize="13" Foreground="#8A4B08" TextWrapping="Wrap"/>
+        </Border>
+
+        <!-- Izbor fajlova -->
+        <Grid DockPanel.Dock="Top" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="130"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="44"/>
+                <RowDefinition Height="44"/>
+                <RowDefinition Height="44"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Kategorije *" FontSize="14" FontWeight="SemiBold" Foreground="#2D3436" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="0" Grid.Column="1" x:Name="txtKategorije" Style="{StaticResource PutanjaStyle}" Text="Fajl nije izabran"/>
+            <Button Grid.Row="0" Grid.Column="2" x:Name="btnKategorije" Content="Izaberi fajl..." Style="{StaticResource IzaberiButtonStyle}" Click="btnIzaberi_Click" Tag="0"/>
+
+            <TextBlock Grid.Row="1" Text="Podkategorije *" FontSize="14" FontWeight="SemiBold" Foreground="#2D3436" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="1" Grid.Column="1" x:Name="txtPodkategorije" Style="{StaticResource PutanjaStyle}" Text="Fajl nije izabran"/>
+            <Button Grid.Row="1" Grid.Column="2" x:Name="btnPodkategorije" Content="Izaberi fajl..." Style="{StaticResource IzaberiButtonStyle}" Click="btnIzaberi_Click" Tag="1"/>
+
+            <TextBlock Grid.Row="2" Text="Artikli *" FontSize="14" FontWeight="SemiBold" Foreground="#2D3436" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="2" Grid.Column="1" x:Name="txtArtikli" Style="{StaticResource PutanjaStyle}" Text="Fajl nije izabran"/>
+            <Button Grid.Row="2" Grid.Column="2" x:Name="btnArtikli" Content="Izaberi fajl..." Style="{StaticResource IzaberiButtonStyle}" Click="btnIzaberi_Click" Tag="2"/>
+        </Grid>
+
+        <!-- Uploaduj -->
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+            <Button x:Name="btnUploaduj" DockPanel.Dock="Right" Content="Uploaduj" Width="150" Height="40"
+                    FontSize="14" FontWeight="SemiBold" Foreground="White" Cursor="Hand" IsEnabled="False"
+                    Click="btnUploaduj_Click">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" CornerRadius="10" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+                <Button.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#E17055" Offset="0"/>
+                        <GradientStop Color="#D63031" Offset="1"/>
+                    </LinearGradientBrush>
+                </Button.Background>
+            </Button>
+            <TextBlock x:Name="txtStatus" FontSize="13" Foreground="#636E72" VerticalAlignment="Center"
+                       TextWrapping="Wrap" Text="Izaberite sva tri fajla da biste omogućili Uploaduj."/>
+        </DockPanel>
+
+        <!-- Rezultat provere -->
+        <Border x:Name="pnlGreske" Visibility="Collapsed" Background="#FDF2F2" BorderBrush="#E74C3C"
+                BorderThickness="1" CornerRadius="8" Padding="14,10">
+            <DockPanel>
+                <TextBlock x:Name="txtGreskeNaslov" DockPanel.Dock="Top" FontSize="14" FontWeight="SemiBold"
+                           Foreground="#C0392B" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                <ListBox x:Name="lstGreske" BorderThickness="0" Background="Transparent" FontSize="13"
+                         Foreground="#2D3436" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,3"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+    </DockPanel>
+</UserControl>

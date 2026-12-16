@@ -73,80 +73,10 @@ namespace WpfAmsterdam
             }
         }
 
-        private void btnKategorije_Click(object sender, RoutedEventArgs e)
+        private void btnSifarnik_Click(object sender, RoutedEventArgs e)
         {
-            DlgCrudEditor dlg = new DlgCrudEditor("Kategorija",
-                "SELECT IdKat, Kategorija, aktivna FROM Kategorija",
-                new string[] { "IdKat", "Kategorija", "aktivna" },
-                "IdKat", "aktivna");
-            dlg.ShowDialog();
-        }
-
-        private void btnKategorije1_Click(object sender, RoutedEventArgs e)
-        {
-            var lookups = new Dictionary<string, (string sql, string valueMember, string displayMember)>
-            {
-                { "IdKat", ("SELECT IdKat, Kategorija FROM Kategorija ORDER BY Kategorija", "IdKat", "Kategorija") }
-            };
-            DlgCrudEditor dlg = new DlgCrudEditor("Kategorija1",
-                "SELECT IdKat1, IdKat, PodKat, aktivna FROM Kategorija1",
-                new string[] { "IdKat1", "IdKat", "PodKat", "aktivna" },
-                "IdKat1", "aktivna", lookups: lookups);
-            dlg.ShowDialog();
-        }
-
-        private void btnArtikli_Click(object sender, RoutedEventArgs e)
-        {
-            var lookups = new Dictionary<string, (string sql, string valueMember, string displayMember)>
-            {
-                { "IdKat1", ("SELECT IdKat1, PodKat FROM Kategorija1 ORDER BY PodKat", "IdKat1", "PodKat") }
-            };
-            DlgCrudEditor dlg = new DlgCrudEditor("Artikli",
-                "SELECT IdArtikal, IdKat1, broj, Naziv, NazivKasa, Tip, ProdajnaJedMere, Price, Cost, aktivan, daliProdaja FROM Artikli",
-                new string[] { "IdArtikal", "IdKat1", "broj", "Naziv", "NazivKasa", "Tip", "ProdajnaJedMere", "Price", "Cost", "aktivan", "daliProdaja" },
-                "IdArtikal", "aktivan", lookups: lookups);
-            dlg.ShowDialog();
-        }
-
-        private void btnKonobari_Click(object sender, RoutedEventArgs e)
-        {
-            DlgCrudEditor dlg = new DlgCrudEditor("Konobari",
-                "SELECT IdKonobar, Ime, Kod, aktivan FROM Konobari",
-                new string[] { "IdKonobar", "Ime", "Kod", "aktivan" },
-                "IdKonobar", "aktivan",
-                (dataTable, con, txn) =>
-                {
-                    // Sinhronizuj KonobariKodoviKartica sa Kod kolonom
-                    foreach (System.Data.DataRow row in dataTable.Rows)
-                    {
-                        if (row.RowState == System.Data.DataRowState.Deleted) continue;
-                        int id = Convert.ToInt32(row["IdKonobar"]);
-                        string kod = row["Kod"].ToString();
-
-                        // Ažuriraj BrojKartice u Konobari da pokazuje na IdKonobar
-                        using (var cmd = new Microsoft.Data.Sqlite.SqliteCommand(
-                            "UPDATE Konobari SET BrojKartice = @id WHERE IdKonobar = @id", con, txn))
-                        {
-                            cmd.Parameters.AddWithValue("@id", id);
-                            cmd.ExecuteNonQuery();
-                        }
-
-                        // Upsert u KonobariKodoviKartica
-                        using (var cmd = new Microsoft.Data.Sqlite.SqliteCommand(
-                            "INSERT OR REPLACE INTO KonobariKodoviKartica (IdKod, Kod) VALUES (@id, @kod)", con, txn))
-                        {
-                            cmd.Parameters.AddWithValue("@id", id);
-                            cmd.Parameters.AddWithValue("@kod", kod);
-                            cmd.ExecuteNonQuery();
-                        }
-                    }
-                });
-            dlg.ShowDialog();
-        }
-
-        private void btnEnergyStar_Click(object sender, RoutedEventArgs e)
-        {
-            DlgEnergyStar dlg = new DlgEnergyStar();
+            DlgSifarnik dlg = new DlgSifarnik();
+            dlg.Owner = this;
             dlg.ShowDialog();
         }
 

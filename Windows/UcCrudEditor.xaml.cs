@@ -7,7 +7,7 @@ using Microsoft.Data.Sqlite;
 
 namespace WpfAmsterdam
 {
-    public partial class DlgCrudEditor : Window
+    public partial class UcCrudEditor : UserControl
     {
         private string konekcija = Window2.konekcija;
         private string tableName;
@@ -19,13 +19,22 @@ namespace WpfAmsterdam
         private Action<DataTable, SqliteConnection, SqliteTransaction> customSave;
         private Dictionary<string, (string sql, string valueMember, string displayMember)> lookups;
         private Dictionary<string, DataTable> lookupTables = new Dictionary<string, DataTable>();
+        private DataGridFilter filter;
+        private string title;
+        private ExcelPodesavanja excel;
 
-        public DlgCrudEditor(string tableName, string selectQuery,
+        public UcCrudEditor(string title, string tableName, string selectQuery,
             string[] columns, string pkColumn, string activeColumn,
             Action<DataTable, SqliteConnection, SqliteTransaction> customSave = null,
-            Dictionary<string, (string sql, string valueMember, string displayMember)> lookups = null)
+            Dictionary<string, (string sql, string valueMember, string displayMember)> lookups = null,
+            ExcelPodesavanja excel = null)
         {
             InitializeComponent();
+            this.title = title;
+            this.excel = excel;
+            // Export samo na stranicama koje imaju Excel podešavanja (uvoz je na stranici Import podataka)
+            if (excel == null)
+                btnExport.Visibility = Visibility.Collapsed;
             this.tableName = tableName;
             this.selectQuery = selectQuery;
             this.columns = columns;
@@ -33,8 +42,9 @@ namespace WpfAmsterdam
             this.activeColumn = activeColumn;
             this.customSave = customSave;
             this.lookups = lookups ?? new Dictionary<string, (string, string, string)>();
-            this.Title = "Editor - " + tableName;
-            txtTitle.Text = tableName;
+            txtTitle.Text = title;
+            filter = new DataGridFilter(dataGrid);
+            filter.Promenjeno += OsveziBrojZapisa;
             LoadLookups();
             LoadData();
         }
@@ -106,12 +116,73 @@ namespace WpfAmsterdam
                 }
             }
 
+            // Red za filtriranje ispod zaglavlja; lookup kolone se filtriraju po nazivu
+            filter.Povezi(dataTable, FilterLookups());
+
             dataGrid.ItemsSource = dataTable.DefaultView;
-            txtCount.Text = dataTable.Rows.Count + " zapisa";
+            OsveziBrojZapisa();
+        }
+
+        private Dictionary<string, FilterLookup> FilterLookups()
+        {
+            var rez = new Dictionary<string, FilterLookup>();
+            foreach (var kv in lookupTables)
+                rez[kv.Key] = new FilterLookup
+                {
+                    Tabela = kv.Value,
+                    ValueMember = lookups[kv.Key].valueMember,
+                    DisplayMember = lookups[kv.Key].displayMember
+                };
+            return rez;
+        }
+
+        private ExcelUvozIzvoz NapraviExcel()
+        {
+            return new ExcelUvozIzvoz(konekcija, title, tableName, selectQuery, columns,
+                pkColumn, activeColumn, dataTable, FilterLookups(), excel);
+        }
+
+        private void btnExport_Click(object sender, RoutedEventArgs e)
+        {
+            var dlg = new Microsoft.Win32.SaveFileDialog
+            {
+                Filter = "Excel (*.xlsx)|*.xlsx",
+                FileName = title + "_" + DateTime.Now.ToString("yyyy-MM-dd") + ".xlsx"
+            };
+            if (dlg.ShowDialog() != true) return;
+
+            try
+            {
+                int broj = NapraviExcel().Izvezi(dlg.FileName);
+                string poruka = broj == 0
+                    ? "Tabela je prazna - napravljen je šablon za uvoz sa oglednim primerom."
+                    : "Izvezeno zapisa: " + broj + ".";
+                var odg = System.Windows.Forms.MessageBox.Show(
+                    poruka + "\n\n" + dlg.FileName + "\n\nOtvoriti fajl?",
+                    "Export to Excel", System.Windows.Forms.MessageBoxButtons.YesNo,
+                    System.Windows.Forms.MessageBoxIcon.Information);
+                if (odg == System.Windows.Forms.DialogResult.Yes)
+                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(dlg.FileName) { UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                System.Windows.Forms.MessageBox.Show("Greška pri izvozu: " + ex.Message, "Greška",
+                    System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
+            }
+        }
+
+        private void OsveziBrojZapisa()
+        {
+            txtCount.Text = filter.Aktivan
+                ? "Prikazano " + filter.BrojPrikazanih + " od " + filter.BrojUkupno + " zapisa"
+                : filter.BrojUkupno + " zapisa";
         }
 
         private void btnDodaj_Click(object sender, RoutedEventArgs e)
         {
+            // Novi red mora biti vidljiv - poništi filtere
+            filter.Ponisti();
+
             DataRow newRow = dataTable.NewRow();
 
             // Izračunaj sledeći ID za PK kolonu
@@ -145,7 +216,7 @@ namespace WpfAmsterdam
             dataTable.Rows.Add(newRow);
             dataGrid.ScrollIntoView(dataGrid.Items[dataGrid.Items.Count - 1]);
             dataGrid.SelectedItem = dataGrid.Items[dataGrid.Items.Count - 1];
-            txtCount.Text = dataTable.Rows.Count + " zapisa";
+            OsveziBrojZapisa();
         }
 
         private void btnObrisi_Click(object sender, RoutedEventArgs e)
@@ -166,10 +237,20 @@ namespace WpfAmsterdam
 
             if (result == System.Windows.Forms.DialogResult.Yes)
             {
-                // Soft delete u bazi
                 try
                 {
-                    long pkValue = Convert.ToInt64(row[pkColumn]);
+                    DataRow dr = row.Row;
+
+                    // Novi red koji još nije sačuvan u bazi - samo ga ukloni iz prikaza
+                    if (dr.RowState == DataRowState.Added)
+                    {
+                        dr.Delete();
+                        OsveziBrojZapisa();
+                        return;
+                    }
+
+                    // Soft delete u bazi
+                    long pkValue = Convert.ToInt64(dr[pkColumn]);
                     using (SqliteConnection con = new SqliteConnection(konekcija))
                     {
                         con.Open();
@@ -181,10 +262,11 @@ namespace WpfAmsterdam
                         }
                     }
 
-                    // Skloni red iz prikaza
-                    row.Row.Delete();
-                    dataTable.AcceptChanges();
-                    txtCount.Text = dataTable.Rows.Count + " zapisa";
+                    // Skloni red iz prikaza - AcceptChanges samo nad ovim redom,
+                    // da nesačuvane izmene u drugim redovima ostanu za "Sačuvaj izmene"
+                    dr.Delete();
+                    dr.AcceptChanges();
+                    OsveziBrojZapisa();
                 }
                 catch (Exception ex)
                 {
@@ -300,9 +382,13 @@ namespace WpfAmsterdam
             }
         }
 
-        private void btnZatvori_Click(object sender, RoutedEventArgs e)
+        /// <summary>
+        /// Da li postoje izmene u tabeli koje nisu sačuvane u bazu
+        /// </summary>
+        public bool ImaNesacuvanihIzmena()
         {
-            this.Close();
+            dataGrid.CommitEdit(DataGridEditingUnit.Row, true);
+            return dataTable != null && dataTable.GetChanges() != null;
         }
     }
 }

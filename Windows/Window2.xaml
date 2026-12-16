@@ -157,6 +157,16 @@
                                 </LinearGradientBrush>
                             </Button.Background>
                         </Button>
+                        <!-- Refundacija -->
+                        <Button Name="refundacija" Style="{StaticResource BtnSecondary}"
+                                Width="80" Height="40" Content="Refund" Margin="0,0,10,0">
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#F0F2F5" Offset="0"/>
+                                    <GradientStop Color="#DFE6E9" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Button.Background>
+                        </Button>
                         <!-- exp -->
                         <Button Name="exp" Style="{StaticResource BtnSecondary}"
                                 Width="60" Height="40" Content="exp" Margin="0,0,10,0">
@@ -174,6 +184,16 @@
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                                     <GradientStop Color="#FD79A8" Offset="0"/>
                                     <GradientStop Color="#E84393" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Button.Background>
+                        </Button>
+                        <!-- Transakcije -->
+                        <Button Name="btnTransakcije" Style="{StaticResource BtnControl}"
+                                Width="120" Height="40" Content="Transakcije" Margin="0,0,10,0">
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#57606F" Offset="0"/>
+                                    <GradientStop Color="#2F3542" Offset="1"/>
                                 </LinearGradientBrush>
                             </Button.Background>
                         </Button>
@@ -195,7 +215,7 @@
             <Border Grid.Row="1" Padding="20,10" Background="#FAFBFC"
                     BorderThickness="0,0,0,1" BorderBrush="#EEF1F5">
                 <DockPanel>
-                    <TextBlock DockPanel.Dock="Left" FontSize="14" Foreground="#636E72">
+                    <TextBlock x:Name="txtKonobarLabela" DockPanel.Dock="Left" FontSize="14" Foreground="#636E72">
                         <Run Text="Konobar: "/>
                         <Run x:Name="txtKonobarIme" Text="" FontWeight="Bold" Foreground="#0984E3"/>
                     </TextBlock>
@@ -238,27 +258,27 @@
             <Border Grid.Row="3" Padding="20,12" Background="#FAFBFC"
                     BorderThickness="0,1,0,0" BorderBrush="#EEF1F5">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="STATUS:" FontSize="11" FontWeight="SemiBold"
+                    <TextBlock x:Name="lgTxtStatus" Text="STATUS:" FontSize="11" FontWeight="SemiBold"
                                Foreground="#B2BEC3" VerticalAlignment="Center" Margin="0,0,16,0"/>
                     <!-- Slobodan -->
-                    <Border Width="14" Height="14" CornerRadius="4" Background="#F0F2F5"
+                    <Border x:Name="lgSlobodan" Width="14" Height="14" CornerRadius="4" Background="#F0F2F5"
                             BorderBrush="#DFE6E9" BorderThickness="2" Margin="0,0,6,0"/>
-                    <TextBlock Text="Slobodan" FontSize="13" Foreground="#636E72"
+                    <TextBlock x:Name="lgTxtSlobodan" Text="Slobodan" FontSize="13" Foreground="#636E72"
                                VerticalAlignment="Center" Margin="0,0,18,0"/>
                     <!-- Moj sto -->
-                    <Border Width="14" Height="14" CornerRadius="4" Background="#B8F5D8"
+                    <Border x:Name="lgMoj" Width="14" Height="14" CornerRadius="4" Background="#B8F5D8"
                             BorderBrush="#55EFC4" BorderThickness="2" Margin="0,0,6,0"/>
-                    <TextBlock Text="Moj sto" FontSize="13" Foreground="#636E72"
+                    <TextBlock x:Name="lgTxtMoj" Text="Moj sto" FontSize="13" Foreground="#636E72"
                                VerticalAlignment="Center" Margin="0,0,18,0"/>
                     <!-- Drugi konobar -->
-                    <Border Width="14" Height="14" CornerRadius="4" Background="#FFE0B2"
+                    <Border x:Name="lgDrugi" Width="14" Height="14" CornerRadius="4" Background="#FFE0B2"
                             BorderBrush="#FDCB6E" BorderThickness="2" Margin="0,0,6,0"/>
-                    <TextBlock Text="Drugi konobar" FontSize="13" Foreground="#636E72"
+                    <TextBlock x:Name="lgTxtDrugi" Text="Drugi konobar" FontSize="13" Foreground="#636E72"
                                VerticalAlignment="Center" Margin="0,0,18,0"/>
                     <!-- Nova porudžbina -->
-                    <Border Width="14" Height="14" CornerRadius="4" Background="#FFB8B8"
+                    <Border x:Name="lgNova" Width="14" Height="14" CornerRadius="4" Background="#FFB8B8"
                             BorderBrush="#FF7675" BorderThickness="2" Margin="0,0,6,0"/>
-                    <TextBlock Text="Nova porudžbina" FontSize="13" Foreground="#636E72"
+                    <TextBlock x:Name="lgTxtNova" Text="Nova porudžbina" FontSize="13" Foreground="#636E72"
                                VerticalAlignment="Center" Margin="0,0,0,0"/>
                     <!-- Verzija -->
                     <TextBlock x:Name="txtVerzija" FontSize="11" Foreground="#B2BEC3"

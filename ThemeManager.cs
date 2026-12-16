@@ -117,7 +117,7 @@ namespace WpfAmsterdam
                     case "Dark Modern": return Color.FromRgb(165, 165, 192);
                     case "Luxury Restaurant": return Color.FromRgb(201, 169, 78);
                     case "Ocean Breeze": return Color.FromRgb(86, 101, 115);
-                    case "Warm Sand": return Color.FromRgb(110, 91, 62);
+                    case "Warm Sand": return Color.FromRgb(232, 222, 198);
                     default: return Color.FromRgb(99, 110, 114);
                 }
             }
@@ -132,7 +132,7 @@ namespace WpfAmsterdam
                     case "Dark Modern": return Color.FromRgb(100, 100, 130);
                     case "Luxury Restaurant": return Color.FromRgb(139, 94, 60);
                     case "Ocean Breeze": return Color.FromRgb(171, 178, 185);
-                    case "Warm Sand": return Color.FromRgb(154, 133, 96);
+                    case "Warm Sand": return Color.FromRgb(170, 166, 196);
                     default: return Color.FromRgb(178, 190, 195);
                 }
             }
@@ -339,6 +339,84 @@ namespace WpfAmsterdam
             }
         }
 
+        // --- Dugmad - Zaposleni ---
+        public static Color BtnZaposleni1
+        {
+            get
+            {
+                switch (CurrentTheme)
+                {
+                    case "Dark Modern": return Color.FromRgb(236, 72, 153);
+                    case "Luxury Restaurant": return Color.FromRgb(150, 60, 70);
+                    case "Ocean Breeze": return Color.FromRgb(22, 160, 133);
+                    case "Warm Sand": return Color.FromRgb(205, 97, 85);
+                    default: return Color.FromRgb(253, 121, 168);
+                }
+            }
+        }
+
+        public static Color BtnZaposleni2
+        {
+            get
+            {
+                switch (CurrentTheme)
+                {
+                    case "Dark Modern": return Color.FromRgb(190, 24, 93);
+                    case "Luxury Restaurant": return Color.FromRgb(115, 40, 50);
+                    case "Ocean Breeze": return Color.FromRgb(17, 122, 101);
+                    case "Warm Sand": return Color.FromRgb(169, 50, 38);
+                    default: return Color.FromRgb(232, 67, 147);
+                }
+            }
+        }
+
+        // --- Dugmad - Transakcije ---
+        public static Color BtnTransakcije1
+        {
+            get
+            {
+                switch (CurrentTheme)
+                {
+                    case "Dark Modern": return Color.FromRgb(148, 163, 184);
+                    case "Luxury Restaurant": return Color.FromRgb(120, 72, 44);
+                    case "Ocean Breeze": return Color.FromRgb(52, 73, 94);
+                    case "Warm Sand": return Color.FromRgb(160, 120, 80);
+                    default: return Color.FromRgb(87, 96, 111);
+                }
+            }
+        }
+
+        public static Color BtnTransakcije2
+        {
+            get
+            {
+                switch (CurrentTheme)
+                {
+                    case "Dark Modern": return Color.FromRgb(71, 85, 105);
+                    case "Luxury Restaurant": return Color.FromRgb(90, 52, 30);
+                    case "Ocean Breeze": return Color.FromRgb(33, 47, 61);
+                    case "Warm Sand": return Color.FromRgb(120, 85, 50);
+                    default: return Color.FromRgb(47, 53, 66);
+                }
+            }
+        }
+
+        // --- Slika iza stolova na početnom ekranu (Resources/tema_*.jpg) ---
+        public static string CanvasImage
+        {
+            get
+            {
+                switch (CurrentTheme)
+                {
+                    case "Dark Modern": return "tema_dark_modern.jpg";              // antracit škriljac
+                    case "Luxury Restaurant": return "tema_luxury_restaurant.jpg";  // šank, toplo svetlo
+                    case "Ocean Breeze": return "tema_ocean_breeze.jpg";            // svetloplavi talasi
+                    case "Warm Sand": return "tema_warm_sand.jpg";                  // drveni pod
+                    default: return "tema_light_minimalist.jpg";                    // svetle kamene ploče
+                }
+            }
+        }
+
         // --- Stolovi - status ---
         public static Color StatusEmpty
         {
@@ -361,11 +439,11 @@ namespace WpfAmsterdam
             {
                 switch (CurrentTheme)
                 {
-                    case "Dark Modern": return Color.FromRgb(100, 100, 130);
+                    case "Dark Modern": return Color.FromRgb(148, 163, 184);
                     case "Luxury Restaurant": return Color.FromRgb(107, 62, 38);
                     case "Ocean Breeze": return Color.FromRgb(93, 173, 226);
                     case "Warm Sand": return Color.FromRgb(154, 125, 10);
-                    default: return Color.FromRgb(178, 190, 195);
+                    default: return Color.FromRgb(99, 110, 114);
                 }
             }
         }

@@ -1,13 +1,36 @@
-<Window x:Class="WpfAmsterdam.DlgCrudEditor"
+<UserControl x:Class="WpfAmsterdam.UcCrudEditor"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Title="Editor" Height="600" Width="900"
-    WindowStartupLocation="CenterScreen"
-    Background="#F5F6F8"
-    UseLayoutRounding="True"
-    SnapsToDevicePixels="True"
-    TextOptions.TextFormattingMode="Display"
-    TextOptions.TextRenderingMode="ClearType">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <!-- Diskretni tasteri za Excel -->
+        <Style x:Key="ExcelButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#1E7145"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" CornerRadius="8" Padding="12,0"
+                                Background="#F0F2F5" BorderBrush="#DFE6E9" BorderThickness="1">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#E3F1E8"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#1E7145"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
 
     <Grid>
         <Grid.RowDefinitions>
@@ -16,24 +39,22 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Header -->
-        <Border Grid.Row="0" Padding="16,12" BorderThickness="0,0,0,1" BorderBrush="#E8ECF1">
-            <Border.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#2C2B4A" Offset="0"/>
-                    <GradientStop Color="#3E3D5E" Offset="1"/>
-                </LinearGradientBrush>
-            </Border.Background>
-            <DockPanel>
-                <TextBlock x:Name="txtTitle" Text="Editor" FontSize="18" FontWeight="Bold"
-                           Foreground="White" VerticalAlignment="Center" DockPanel.Dock="Left"/>
-                <TextBlock x:Name="txtCount" FontSize="13" Foreground="#B2BEC3"
-                           VerticalAlignment="Center" DockPanel.Dock="Right" HorizontalAlignment="Right"/>
-            </DockPanel>
-        </Border>
+        <!-- Naslov -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,14">
+            <StackPanel DockPanel.Dock="Right" HorizontalAlignment="Right">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="btnExport" Content="Export to Excel"
+                            Style="{StaticResource ExcelButtonStyle}" Click="btnExport_Click"/>
+                </StackPanel>
+                <TextBlock x:Name="txtCount" FontSize="13" Foreground="#636E72"
+                           HorizontalAlignment="Right" Margin="0,6,0,0"/>
+            </StackPanel>
+            <TextBlock x:Name="txtTitle" Text="Editor" FontSize="22" FontWeight="Bold"
+                       Foreground="#2D3436" VerticalAlignment="Center"/>
+        </DockPanel>
 
         <!-- DataGrid -->
-        <DataGrid Grid.Row="1" x:Name="dataGrid" Margin="12"
+        <DataGrid Grid.Row="1" x:Name="dataGrid"
                   AutoGenerateColumns="False"
                   CanUserAddRows="False"
                   CanUserDeleteRows="False"
@@ -49,9 +70,8 @@
                   ColumnHeaderHeight="36"
                   RowHeight="32"/>
 
-        <!-- Footer -->
-        <Border Grid.Row="2" Padding="12,10" Background="#FAFBFC"
-                BorderThickness="0,1,0,0" BorderBrush="#E8ECF1">
+        <!-- Akcije -->
+        <Border Grid.Row="2" Padding="0,12,0,0">
             <DockPanel>
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
                     <Button Content="+ Dodaj novi" Width="120" Height="34" FontSize="13" FontWeight="SemiBold"
@@ -89,7 +109,7 @@
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
                     <Button Content="Sačuvaj izmene" Width="130" Height="34" FontSize="13" FontWeight="SemiBold"
-                            Foreground="White" Cursor="Hand" Click="btnSacuvaj_Click" Margin="0,0,8,0">
+                            Foreground="White" Cursor="Hand" Click="btnSacuvaj_Click">
                         <Button.Template>
                             <ControlTemplate TargetType="Button">
                                 <Border Background="{TemplateBinding Background}" CornerRadius="10" Padding="8,4">
@@ -104,24 +124,8 @@
                             </LinearGradientBrush>
                         </Button.Background>
                     </Button>
-                    <Button Content="Zatvori" Width="90" Height="34" FontSize="13" FontWeight="SemiBold"
-                            Foreground="#636E72" Cursor="Hand" Click="btnZatvori_Click">
-                        <Button.Template>
-                            <ControlTemplate TargetType="Button">
-                                <Border Background="{TemplateBinding Background}" CornerRadius="10" Padding="8,4">
-                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                </Border>
-                            </ControlTemplate>
-                        </Button.Template>
-                        <Button.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                <GradientStop Color="#F0F2F5" Offset="0"/>
-                                <GradientStop Color="#DFE6E9" Offset="1"/>
-                            </LinearGradientBrush>
-                        </Button.Background>
-                    </Button>
                 </StackPanel>
             </DockPanel>
         </Border>
     </Grid>
-</Window>
+</UserControl>
